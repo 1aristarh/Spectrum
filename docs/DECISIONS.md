@@ -78,6 +78,11 @@ page, data updates itself daily.
 - Wikidata field coverage still to be measured. DXOMARK/Wikidata name matching to be designed.
 - Hosting: PythonAnywhere free tier restricts outbound requests (affects the updater). Decide at the end.
 
+## Rule: irreversible actions ask first
+Any action that cannot be undone (ban, sending a warning, dismissing reports, deleting a review or post, sending a report)
+must show the in-page confirmation dialog: put `data-confirm="question" data-confirm-ok="Label"` (and `data-danger` for
+destructive ones) on its `<form>`. `tests/test_confirmations.py` fails if one is missing or a native `confirm()` is used.
+
 ## Findings after building the importers
 - DXOMARK is the phone list: 396 phones since 2019 in one request (names, images, dates, camera/display/selfie scores).
 - Wikidata matched only 13 of 396 phones and has few fields, so GSMArena was added as the main spec source (live test: 7 of 8 phones matched, ~50 fields each).

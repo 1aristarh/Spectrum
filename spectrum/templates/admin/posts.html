@@ -23,7 +23,7 @@
 {% for p in items %}
 <div class="card row" style="padding:12px 18px;justify-content:space-between;margin-bottom:8px">
   <div><a href="{{ url_for('main.post', post_id=p.id) }}" style="text-decoration:none"><b>{{ p.title }}</b></a><div style="color:var(--muted);font-size:12px">{{ p.created_at.strftime('%d %b %Y %H:%M') }}</div></div>
-  <form method="post" action="{{ url_for('admin.post_delete', post_id=p.id) }}" onsubmit="return confirm('Delete this post?')">{{ csrf_input() }}<button class="btn sm ghost">Delete</button></form>
+  <form method="post" action="{{ url_for('admin.post_delete', post_id=p.id) }}" data-confirm="Delete the post &quot;{{ p.title }}&quot; from the front page? This cannot be undone." data-confirm-ok="Delete post" data-danger>{{ csrf_input() }}<button class="btn sm ghost">Delete</button></form>
 </div>
 {% else %}<p style="color:var(--muted)">Nothing published yet.</p>{% endfor %}
 {% endblock %}

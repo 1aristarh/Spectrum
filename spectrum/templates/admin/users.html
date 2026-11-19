@@ -33,11 +33,11 @@
           <form method="post" action="{{ url_for('admin.unban', user_id=u.id) }}">{{ csrf_input() }}<button class="btn sm ghost">Unban</button></form>
         {% elif not u.is_admin %}
           <details><summary class="btn sm ghost" style="list-style:none;display:inline-block">Warn</summary>
-            <form method="post" action="{{ url_for('admin.warn', user_id=u.id) }}" class="row" style="margin-top:6px">{{ csrf_input() }}
+            <form method="post" action="{{ url_for('admin.warn', user_id=u.id) }}" class="row" style="margin-top:6px" data-confirm="Send this warning to {{ u.username }}? They will see it and it cannot be taken back." data-confirm-ok="Send warning">{{ csrf_input() }}
               <input class="field" name="message" maxlength="500" placeholder="Shown to the user" required aria-label="Warning text"><button class="btn sm">Send</button></form></details>
           <form method="post" action="{{ url_for('admin.flag', user_id=u.id) }}">{{ csrf_input() }}<input type="hidden" name="on" value="{{ 0 if u.flagged else 1 }}"><button class="btn sm ghost">{{ 'Unflag' if u.flagged else 'Flag' }}</button></form>
-          {% if u.report_count %}<form method="post" action="{{ url_for('admin.dismiss', user_id=u.id) }}">{{ csrf_input() }}<button class="btn sm ghost">Dismiss reports</button></form>{% endif %}
-          <form method="post" action="{{ url_for('admin.ban', user_id=u.id) }}" onsubmit="return confirm('Ban {{ u.username }}? This is permanent.')">{{ csrf_input() }}<button class="btn sm danger">Ban</button></form>
+          {% if u.report_count %}<form method="post" action="{{ url_for('admin.dismiss', user_id=u.id) }}" data-confirm="Dismiss all open reports on {{ u.username }}? The report count is reset and this cannot be undone." data-confirm-ok="Dismiss reports">{{ csrf_input() }}<button class="btn sm ghost">Dismiss reports</button></form>{% endif %}
+          <form method="post" action="{{ url_for('admin.ban', user_id=u.id) }}" data-confirm="Ban {{ u.username }}? Their account and IP hash are blocked permanently." data-confirm-ok="Ban" data-danger>{{ csrf_input() }}<button class="btn sm danger">Ban</button></form>
         {% endif %}
         </div>
       </td>

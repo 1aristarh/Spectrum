@@ -59,6 +59,30 @@
   document.addEventListener('htmx:afterSwap', paintCards);
   document.addEventListener('DOMContentLoaded', paintCards);
 
+  /* ---- confirmation dialog: any <form data-confirm="question" data-confirm-ok="Button label" [data-danger]> ---- */
+  document.addEventListener('submit', function (e) {
+    var form = e.target;
+    if (!form.matches || !form.matches('form[data-confirm]') || form.dataset.confirmed) return;
+    e.preventDefault();
+    var opener = document.activeElement;
+    var dlg = document.createElement('dialog');
+    dlg.className = 'card confirm';
+    dlg.setAttribute('aria-labelledby', 'cf-q');
+    var q = document.createElement('p'); q.id = 'cf-q'; q.textContent = form.dataset.confirm;
+    var row = document.createElement('div'); row.className = 'row';
+    var ok = document.createElement('button'); ok.type = 'button'; ok.textContent = form.dataset.confirmOk || 'Confirm';
+    ok.className = 'btn' + (form.hasAttribute('data-danger') ? ' danger' : '');
+    var no = document.createElement('button'); no.type = 'button'; no.className = 'btn ghost'; no.textContent = 'Cancel';
+    row.append(ok, no); dlg.append(q, row); document.body.appendChild(dlg);
+    function done() { dlg.close(); dlg.remove(); if (opener && opener.focus) opener.focus(); }
+    no.addEventListener('click', done);
+    dlg.addEventListener('cancel', function (ev) { ev.preventDefault(); done(); });
+    dlg.addEventListener('click', function (ev) { if (ev.target === dlg) done(); });
+    ok.addEventListener('click', function () { form.dataset.confirmed = '1'; dlg.close(); dlg.remove(); form.submit(); });
+    dlg.showModal();
+    no.focus();  // the safe choice is focused first, so a stray Enter never confirms
+  }, true);
+
   /* ---- search palette ---- */
   var isMac = /Mac|iPhone|iPad/i.test(navigator.platform);
   document.querySelectorAll('[data-kbd]').forEach(function (k) { k.textContent = isMac ? '⌘K' : 'Ctrl K'; });
