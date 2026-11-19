@@ -1,7 +1,7 @@
 {# shared pieces #}
 {% macro phone_img(p) -%}
   {% if p.image_file %}<img class="phone-photo" src="{{ url_for('main.phone_image', filename=p.image_file) }}" alt="{{ p.full_name }}" loading="lazy" decoding="async">
-  {% else %}<svg class="phone-ph" viewBox="0 0 100 200" role="img" aria-label="{{ p.full_name }}"><rect x="20" y="10" width="60" height="180" rx="12" fill="var(--line)"/><rect x="26" y="20" width="48" height="146" rx="6" fill="var(--bg)" opacity=".6"/><circle cx="50" cy="178" r="4" fill="var(--bg)" opacity=".6"/><text x="50" y="102" text-anchor="middle" font-size="15" font-weight="700" fill="var(--muted)" font-family="Inter,system-ui,sans-serif">{{ p.brand[:2]|upper }}</text></svg>{% endif %}
+  {% else %}<svg class="phone-ph" viewBox="0 0 100 100" role="img" aria-label="{{ p.full_name }}"><rect x="31" y="11" width="38" height="78" rx="7" fill="var(--line)"/><rect x="34" y="15" width="32" height="68" rx="4" fill="var(--bg)" opacity=".55"/><rect x="45" y="17" width="10" height="2.4" rx="1.2" fill="var(--line)"/><text x="50" y="54" text-anchor="middle" font-size="10" font-weight="700" fill="var(--muted)" font-family="Inter,system-ui,sans-serif">{{ p.brand[:2]|upper }}</text></svg>{% endif %}
 {%- endmacro %}
 
 {% macro card(p, i=0) -%}
