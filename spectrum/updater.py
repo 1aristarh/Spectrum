@@ -9,7 +9,7 @@ import time
 from datetime import datetime, timedelta, timezone
 
 from .extensions import db
-from .importers import dxomark, ifixit, wikidata
+from .importers import dxomark, gsmarena, ifixit, wikidata
 from .models import Phone
 
 log = logging.getLogger(__name__)
@@ -92,11 +92,66 @@ def sync_ifixit(lookup=ifixit.repairability, pause=0.5, now=None):
     return len(todo), found
 
 
+GSMARENA_BATCH = 40  # phone pages read per run; the rest follow on the next days
+GSMARENA_RECHECK = timedelta(days=90)
+
+
+def _match_listing(p, listing):
+    """Find this phone's GSMArena page in a brand listing by comparing normalised names."""
+    wanted = {gsmarena.norm(p.name), gsmarena.norm(p.full_name)}
+    for name, href in listing:
+        n = gsmarena.norm(name)
+        if n in wanted or gsmarena.norm(p.brand) + n in wanted:
+            return href
+    return None
+
+
+def sync_gsmarena(brands=gsmarena.fetch_brands, listing=gsmarena.fetch_listing, specs=gsmarena.fetch_specs,
+                  pause=3.0, now=None):
+    """Find GSMArena pages via brand listings, then read specs for a batch of phones. Stops cleanly if blocked."""
+    now = (now or datetime.now(timezone.utc)).replace(tzinfo=None)
+    todo = db.session.scalars(
+        db.select(Phone)
+        .where(Phone.gsmarena_checked_at.is_(None) | (Phone.gsmarena_checked_at < now - GSMARENA_RECHECK))
+        .order_by(Phone.gsmarena_checked_at.is_(None).desc(), Phone.release_year.desc())
+        .limit(GSMARENA_BATCH)
+    ).all()
+    if not todo:
+        return 0, 0
+    known, cache, done, matched = brands(), {}, 0, 0
+    try:
+        for p in todo:
+            if not p.gsmarena_url:
+                b = known.get(gsmarena.norm(p.brand))
+                if b:
+                    if b not in cache:
+                        cache[b] = listing(*b)
+                        time.sleep(pause)
+                    path = _match_listing(p, cache[b])
+                    p.gsmarena_url = (gsmarena.BASE + path) if path else None
+            if p.gsmarena_url:
+                data = specs(p.gsmarena_url.removeprefix(gsmarena.BASE))
+                merged = dict(p.specs or {})
+                for group, fields in data.items():
+                    merged[group] = {**merged.get(group, {}), **fields}
+                p.specs = merged
+                matched += 1
+                time.sleep(pause)
+            p.gsmarena_checked_at = now
+            done += 1
+            db.session.commit()
+    except gsmarena.Blocked as e:
+        db.session.commit()
+        log.warning("GSMArena showed a bot challenge (%s); stopping for today", e)
+    return done, matched
+
+
 def run_update(sources=None):
     """Run every source; return a summary dict. `sources` lets tests inject fakes."""
-    src = {"dxomark": dxomark.fetch, "wikidata": wikidata.fetch, "ifixit": sync_ifixit, **(sources or {})}
+    src = {"dxomark": dxomark.fetch, "wikidata": wikidata.fetch, "gsmarena": sync_gsmarena, "ifixit": sync_ifixit,
+           **(sources or {})}
     summary = {}
-    for name in ("dxomark", "wikidata", "ifixit"):
+    for name in ("dxomark", "wikidata", "gsmarena", "ifixit"):
         try:
             if name == "dxomark":
                 summary[name] = sync_dxomark(src[name]())

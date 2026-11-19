@@ -83,7 +83,7 @@ def test_run_update_isolates_failures(app):
     def broken():
         raise RuntimeError("down")
 
-    out = updater.run_update({"dxomark": lambda: [ROW], "wikidata": broken, "ifixit": lambda: (0, 0)})
+    out = updater.run_update({"dxomark": lambda: [ROW], "wikidata": broken, "gsmarena": lambda: (0, 0), "ifixit": lambda: (0, 0)})
     assert out["dxomark"] == (1, 0) and out["wikidata"].startswith("failed") and out["ifixit"] == (0, 0)
 
 
@@ -98,3 +98,43 @@ def test_http_retries_with_growing_delay(monkeypatch):
     with pytest.raises(ihttp.requests.ConnectionError):
         ihttp.get("http://x", tries=3, base_delay=2, sleep=waits.append)
     assert len(calls) == 3 and waits == [2, 4]
+
+
+LISTING_HTML = """<ul><li><a href="apple_iphone_15-12559.php"><img src="x"><strong>iPhone 15</strong></a></li>
+<li><a href="apple_iphone_15_pro-12557.php"><img src="x"><strong>iPhone 15 Pro</strong></a></li></ul>"""
+PHONE_HTML = """<table><tr><th rowspan="2" scope="row">Body</th><td class="ttl"><a href="#">Weight</a></td>
+<td class="nfo" data-spec="weight">171 g (6.03 oz)</td></tr>
+<tr><td class="ttl"><a href="#">Price</a></td><td class="nfo">$ 799</td></tr></table>
+<table><tr><th>Display</th><td class="ttl"><a>Size</a></td><td class="nfo">6.1 inches<br>OLED</td></tr></table>"""
+
+
+def test_gsmarena_parsers():
+    from spectrum.importers import gsmarena
+    assert gsmarena.parse_listing(LISTING_HTML) == [("iPhone 15", "apple_iphone_15-12559.php"),
+                                                    ("iPhone 15 Pro", "apple_iphone_15_pro-12557.php")]
+    specs = gsmarena.parse_specs(PHONE_HTML)
+    assert specs == {"Body": {"Weight": "171 g (6.03 oz)"}, "Display": {"Size": "6.1 inches; OLED"}}  # price dropped
+    assert gsmarena.parse_brands('<a href="apple-phones-48.php">Apple</a>') == {"apple": ("apple", "48")}
+
+
+def test_sync_gsmarena_matches_listing_and_merges_specs(app):
+    updater.sync_dxomark([ROW])
+    done, matched = updater.sync_gsmarena(
+        brands=lambda: {"apple": ("apple", "48")},
+        listing=lambda slug, bid: [("iPhone 15", "apple_iphone_15-12559.php")],
+        specs=lambda path: {"Body": {"Weight": "171 g"}}, pause=0)
+    p = db.session.scalar(db.select(Phone))
+    assert (done, matched) == (1, 1) and p.gsmarena_url.endswith("apple_iphone_15-12559.php")
+    assert p.specs["Body"]["Weight"] == "171 g" and p.specs["General"]["Released"] == "2023-09-22"
+
+
+def test_sync_gsmarena_stops_when_blocked_and_retries_later(app):
+    from spectrum.importers import gsmarena
+    updater.sync_dxomark([ROW, {**ROW, "model": "Pixel 8", "brand": "Google", "name": "Google Pixel 8"}])
+
+    def blocked(path):
+        raise gsmarena.Blocked(path)
+
+    updater.sync_gsmarena(brands=lambda: {"apple": ("apple", "48"), "google": ("google", "107")},
+                          listing=lambda s, b: [("iPhone 15", "a-1.php"), ("Pixel 8", "g-2.php")], specs=blocked, pause=0)
+    assert all(p.gsmarena_checked_at is None for p in db.session.scalars(db.select(Phone)))  # tried again next run

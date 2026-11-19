@@ -28,6 +28,8 @@ class Phone(db.Model):
     admin_score = db.Column(db.Float)  # the admin's personal score
     ifixit_url = db.Column(db.String(300))
     dxo_url = db.Column(db.String(300))
+    gsmarena_url = db.Column(db.String(300))
+    gsmarena_checked_at = db.Column(db.DateTime)
     phonearena_url = db.Column(db.String(300))  # outbound link for 360 view
     updated_at = db.Column(db.DateTime, default=utcnow, onupdate=utcnow)
 

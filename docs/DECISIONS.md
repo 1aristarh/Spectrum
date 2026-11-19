@@ -17,7 +17,7 @@ page, data updates itself daily.
 - Wants it done fairly fast. Author has no frontend-framework experience, so main concepts get explained as we go.
 
 ## Stack
-- **Python 3.15.2** (newest stable, venv in `.venv`), **Flask + Jinja2**, **SQLAlchemy ORM**, **SQLite**,
+- **Python 3.14** (venv in `.venv`; moved down from 3.15 because `onnxruntime`, needed by the NSFW model, has no 3.15 wheels yet), **Flask + Jinja2**, **SQLAlchemy ORM**, **SQLite**,
   Flask-Migrate (Alembic) for schema changes.
 - Frontend: **HTMX + Alpine.js + Tailwind CSS**. Goals: animations, fluidity, lightness, no SPA build step.
   Desktop, tablet and mobile. Light and dark mode. Clean, modern, Apple-like look.
@@ -30,12 +30,12 @@ page, data updates itself daily.
 |---|---|---|
 | Repairability | iFixit official API | some phones have no score |
 | Camera / display scores | DXOMARK `/smartphones/` | data embedded in the HTML; allowed by robots.txt; link back to source |
-| Specs | **Wikidata** (decision: chosen over GSMArena) | fields are sparse; fill gaps by hand if needed |
+| Specs | **GSMArena** (full specs, ~50 fields) + **Wikidata** (a few fields) | GSMArena search is behind a CAPTCHA, so we read brand listings and phone pages slowly (3 s apart, 40 phones/day), and stop for the day if a challenge page appears. Never bypassed. |
 | 360° view | **link** to PhoneArena | PhoneArena blocks scrapers (Cloudflare 403) and sends X-Frame-Options SAMEORIGIN, so no iframe and no scraping |
 | Personal score | entered by the admin | shown on each phone |
 
 - Last 6-7 years of phones, all available, loaded dynamically (infinite scroll). No prices.
-- Missing score is shown as "new". Compare 2-3 phones. No charts needed. A Sources page lists all links.
+- **A missing score is simply not shown** (iFixit and DXOMARK alike): no "new" label, no placeholder tile. Compare 2-3 phones. No charts needed. A Sources page lists all links.
 - Many spec fields, grouped and laid out nicely.
 - We do not bypass any bot protection.
 
@@ -72,18 +72,18 @@ page, data updates itself daily.
 
 ## Findings after building the importers
 - DXOMARK is the phone list: 396 phones since 2019 in one request (names, images, dates, camera/display/selfie scores).
-- **Wikidata matched only 13 of 396 phones** and has few fields (size, weight, storage, chipset, OS; no display,
-  battery or camera). Spec pages will be thin until we add a richer source (GSMArena, or hand entry).
+- Wikidata matched only 13 of 396 phones and has few fields, so GSMArena was added as the main spec source (live test: 7 of 8 phones matched, ~50 fields each).
 - iFixit has no score for many phones, especially 2026 models and some Samsung ones. Shown as "new".
-- **NSFW model vs Python 3.15:** `onnxruntime` has no 3.15 wheels yet (3.14 has). Until decided, the image checker
-  fails closed (uploads refused). Options: run the checker in a small Python 3.14 helper, use the heavy `torch`, or
-  move the project to 3.14.
+- **NSFW check:** project moved to Python 3.14 so NudeNet (onnxruntime, CPU, free, no account) runs locally. If the
+  model can't load, uploads are refused (fail closed).
 
 ## Progress
 - [x] Data source spike
 - [x] Skeleton: app factory, models, catalog with infinite scroll, phone page, sample data, tests
 - [x] DXOMARK + Wikidata + iFixit importers, daily updater with retries, APScheduler (`SCHEDULER=1`), `flask update-data`
 - [x] Backend rules with tests: IP-hash bans, text/image moderation, review rules, admin actions (ban/warn/flag/log)
+- [x] GSMArena importer (listings -> phone pages), NudeNet image checker on Python 3.14
+- [ ] **Frontend mockup (clickable HTML) <- next, approval needed before building any UI**
 - [ ] Auth, profiles, favorites
 - [ ] Reviews, images, NSFW check
 - [ ] Admin panel

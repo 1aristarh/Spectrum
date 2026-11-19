@@ -10,15 +10,19 @@
     <div class="text-sm text-neutral-500">{{ p.brand }}{% if p.release_year %} · {{ p.release_year }}{% endif %}</div>
     <h1 class="text-3xl font-semibold tracking-tight">{{ p.name }}</h1>
 
+    {# a score is shown only when we have it: no placeholder tiles #}
+    {% set repair = (p.ifixit_score|int ~ '/10') if p.ifixit_score is not none else none %}
+    {% set tiles = [('Repairability', repair), ('Camera', p.dxo_camera), ('Display', p.dxo_display), ('Selfie', p.dxo_selfie), ('Our score', p.admin_score)] | selectattr(1, 'ne', none) | list %}
+    {% if tiles %}
     <div class="mt-5 grid grid-cols-2 sm:grid-cols-4 gap-3">
-      {% set repair = (p.ifixit_score|int ~ '/10') if p.ifixit_score is not none else none %}
-      {% for label, val in [('Repairability', repair), ('Camera', p.dxo_camera), ('Display', p.dxo_display), ('Our score', p.admin_score)] %}
+      {% for label, val in tiles %}
       <div class="rounded-2xl border border-neutral-200 dark:border-neutral-800 p-4">
         <div class="text-xs text-neutral-500">{{ label }}</div>
-        <div class="text-2xl font-semibold">{{ val if val is not none else 'new' }}</div>
+        <div class="text-2xl font-semibold">{{ val }}</div>
       </div>
       {% endfor %}
     </div>
+    {% endif %}
 
     {% if p.phonearena_url %}
     <a href="{{ p.phonearena_url }}" target="_blank" rel="noopener" class="mt-4 inline-block text-sm text-sky-600 hover:underline">360° view on PhoneArena ↗</a>

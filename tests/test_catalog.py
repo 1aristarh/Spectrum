@@ -39,5 +39,7 @@ def test_last_page_has_no_sentinel(client):
 def test_search_and_phone_page(client):
     assert "Fixable" in client.get("/phones?q=fixa").get_data(as_text=True)
     page = client.get("/phones/acme-fix").get_data(as_text=True)
-    assert "9/10" in page and "new" in page  # unscored fields show "new"
+    assert "9/10" in page and "Camera" not in page and "new" not in page  # missing scores are simply not shown
+    bare = client.get("/phones/acme-1").get_data(as_text=True)
+    assert "Repairability" not in bare and "🔧" not in bare
     assert client.get("/phones/nope").status_code == 404
