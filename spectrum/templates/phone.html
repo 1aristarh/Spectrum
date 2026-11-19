@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}{{ p.full_name }}{% endblock %}
+{% block content %}
+<a href="{{ url_for('main.phones') }}" class="text-sm text-neutral-500 hover:underline">← All phones</a>
+<div class="mt-4 grid gap-8 md:grid-cols-[18rem_1fr] fade-up">
+  <div class="rounded-2xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 p-6 grid place-items-center aspect-[4/5] text-6xl">
+    {% if p.image_url %}<img src="{{ p.image_url }}" alt="{{ p.full_name }}" class="h-full object-contain">{% else %}📱{% endif %}
+  </div>
+  <div>
+    <div class="text-sm text-neutral-500">{{ p.brand }}{% if p.release_year %} · {{ p.release_year }}{% endif %}</div>
+    <h1 class="text-3xl font-semibold tracking-tight">{{ p.name }}</h1>
+
+    <div class="mt-5 grid grid-cols-2 sm:grid-cols-4 gap-3">
+      {% set repair = (p.ifixit_score|int ~ '/10') if p.ifixit_score is not none else none %}
+      {% for label, val in [('Repairability', repair), ('Camera', p.dxo_camera), ('Display', p.dxo_display), ('Our score', p.admin_score)] %}
+      <div class="rounded-2xl border border-neutral-200 dark:border-neutral-800 p-4">
+        <div class="text-xs text-neutral-500">{{ label }}</div>
+        <div class="text-2xl font-semibold">{{ val if val is not none else 'new' }}</div>
+      </div>
+      {% endfor %}
+    </div>
+
+    {% if p.phonearena_url %}
+    <a href="{{ p.phonearena_url }}" target="_blank" rel="noopener" class="mt-4 inline-block text-sm text-sky-600 hover:underline">360° view on PhoneArena ↗</a>
+    {% endif %}
+
+    {% for group, fields in (p.specs or {}).items() %}
+    <section class="mt-8">
+      <h2 class="font-semibold mb-2">{{ group }}</h2>
+      <dl class="rounded-2xl border border-neutral-200 dark:border-neutral-800 divide-y divide-neutral-200 dark:divide-neutral-800">
+        {% for k, v in fields.items() %}
+        <div class="flex justify-between gap-4 px-4 py-2.5 text-sm"><dt class="text-neutral-500">{{ k }}</dt><dd class="text-right">{{ v }}</dd></div>
+        {% endfor %}
+      </dl>
+    </section>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

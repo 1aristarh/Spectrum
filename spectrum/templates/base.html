@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en" x-data="{ dark: document.documentElement.classList.contains('dark') }"
+      x-init="$watch('dark', v => { localStorage.setItem('theme', v ? 'dark' : 'light'); document.documentElement.classList.toggle('dark', v) })">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Spectrum{% endblock %} · Spectrum</title>
+  <script>/* set theme before paint to avoid a flash */
+    (function(){var t=localStorage.getItem('theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')})();
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class', theme: { extend: { fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] } } } }</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/htmx.org@2.0.4"></script>
+  <script defer src="https://unpkg.com/alpinejs@3.14.8/dist/cdn.min.js"></script>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+</head>
+<body class="bg-neutral-50 text-neutral-900 dark:bg-neutral-950 dark:text-neutral-100 font-sans antialiased">
+  <header class="sticky top-0 z-30 backdrop-blur bg-white/70 dark:bg-neutral-950/70 border-b border-neutral-200 dark:border-neutral-800">
+    <div class="mx-auto max-w-6xl px-4 h-14 flex items-center gap-6">
+      <a href="{{ url_for('main.home') }}" class="font-semibold tracking-tight text-lg">Spectrum</a>
+      <nav class="flex gap-5 text-sm text-neutral-600 dark:text-neutral-400">
+        <a class="hover:text-neutral-900 dark:hover:text-white transition" href="{{ url_for('main.phones') }}">Phones</a>
+      </nav>
+      <button @click="dark = !dark" class="ml-auto rounded-full p-2 hover:bg-neutral-200 dark:hover:bg-neutral-800 transition" aria-label="Toggle theme">
+        <span x-show="!dark">🌙</span><span x-show="dark" x-cloak>☀️</span>
+      </button>
+    </div>
+  </header>
+  <main class="mx-auto max-w-6xl px-4 py-8">{% block content %}{% endblock %}</main>
+  <footer class="mx-auto max-w-6xl px-4 py-10 text-sm text-neutral-500">
+    Spectrum · data from iFixit, DXOMARK and Wikidata · no ads
+  </footer>
+</body>
+</html>

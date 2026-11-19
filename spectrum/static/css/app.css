@@ -1,0 +1,5 @@
+[x-cloak] { display: none !important; }
+html { scroll-behavior: smooth; }
+@keyframes fade-up { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.fade-up, .card { animation: fade-up .35s ease both; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }

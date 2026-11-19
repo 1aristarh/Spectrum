@@ -1,0 +1,81 @@
+# Spectrum: questions answered and decisions made
+
+Course project "Курсова работа" for **Web програмиране** (TU-Sofia, Plovdiv branch) and a personal portfolio project.
+Moodle assignment: "Web базирано приложение на тема по избор". Due **2026-12-11 23:59**. No description or grading
+criteria are published in Moodle (check the forum "Обявления" / ask the lecturer). Solo work, defended live.
+
+## Idea
+A modern site that merges public phone info: iFixit repairability, DXOMARK camera and display scores, specs,
+360° views. Users review phones and attach images. Admin posts to the front page and moderates. No ads, a donations
+page, data updates itself daily.
+
+## Course and delivery
+- Python is allowed. Language of the code and this file: English. Interface: Bulgarian and English.
+- Deliverables: working site (demoed live) plus a protocol, a "Курсова работа" document instead of "Протокол X",
+  no length limit.
+- Run locally first; deploy only if time remains (budget 0 лв, free hosting).
+- Wants it done fairly fast. Author has no frontend-framework experience, so main concepts get explained as we go.
+
+## Stack
+- **Python 3.15.2** (newest stable, venv in `.venv`), **Flask + Jinja2**, **SQLAlchemy ORM**, **SQLite**,
+  Flask-Migrate (Alembic) for schema changes.
+- Frontend: **HTMX + Alpine.js + Tailwind CSS**. Goals: animations, fluidity, lightness, no SPA build step.
+  Desktop, tablet and mobile. Light and dark mode. Clean, modern, Apple-like look.
+- Flask-Login, Flask-Limiter (rate limiting), Flask-Babel (bg/en), Authlib (Google login), APScheduler.
+- Site name: **Spectrum**. Repo name: `Spectrum`.
+- Tests only for important things (catalog, auth, bans, moderation, updater).
+
+## Data sources (spike results, see `spike/FINDINGS.md`)
+| Data | Source | Notes |
+|---|---|---|
+| Repairability | iFixit official API | some phones have no score |
+| Camera / display scores | DXOMARK `/smartphones/` | data embedded in the HTML; allowed by robots.txt; link back to source |
+| Specs | **Wikidata** (decision: chosen over GSMArena) | fields are sparse; fill gaps by hand if needed |
+| 360° view | **link** to PhoneArena | PhoneArena blocks scrapers (Cloudflare 403) and sends X-Frame-Options SAMEORIGIN, so no iframe and no scraping |
+| Personal score | entered by the admin | shown on each phone |
+
+- Last 6-7 years of phones, all available, loaded dynamically (infinite scroll). No prices.
+- Missing score is shown as "new". Compare 2-3 phones. No charts needed. A Sources page lists all links.
+- Many spec fields, grouped and laid out nicely.
+- We do not bypass any bot protection.
+
+## Automatic updates
+- Daily, in-process scheduler (APScheduler). On failure retry up to 3 times with growing delays, else try the next day.
+- New phones are added automatically. No price or change history. No "last updated" shown.
+
+## Users
+- Email + password and Google login. Email confirmation with a free SMTP and a code. Password reset.
+- Roles: user and admin (only the author is admin). Profile: name, avatar, reviews, favorite phones list.
+- Public browsing without an account. Reviews, images and favorites need login.
+- Protection: rate limiting plus CAPTCHA (free one, e.g. Cloudflare Turnstile / hCaptcha).
+
+## Reviews and images
+- Per-category star ratings (camera, battery, display, performance, value) and text. One review per user per phone,
+  editable and deletable. Likes and replies. Reporting.
+- Up to **3 images, 2 MB each**. Stored on local disk (free). A **local NSFW model** checks images (Google Vision needs a
+  card, rejected). Unsafe image: not uploaded.
+- Text goes through a profanity check before publishing. No admin pre-approval.
+
+## Admin panel
+- Separate address, no 2FA. Front-page posts (Markdown, image optional, no drafts). Action log.
+- Moderation: ban by account and by IP, permanent, flags (internal notes), warnings (visible to the user, no limit).
+- **IP handling:** raw IPs are never stored. A salted hash is stored so IP bans still work (decided to resolve
+  "ban by IP" vs "do not store IPs"). Short privacy policy page needed.
+
+## Donations
+- Page with a **Revolut QR** (real). No progress goal. No ads, minimal tracking, no paid accounts.
+
+## Open items
+- Moodle assignment text and grading criteria are empty: check the forum or ask the lecturer.
+- Wikidata field coverage still to be measured. DXOMARK/Wikidata name matching to be designed.
+- Hosting: PythonAnywhere free tier restricts outbound requests (affects the updater). Decide at the end.
+
+## Progress
+- [x] Data source spike
+- [x] Skeleton: app factory, models, catalog with infinite scroll, phone page, sample data, tests
+- [ ] Wikidata + iFixit + DXOMARK importer and scheduler
+- [ ] Auth, profiles, favorites
+- [ ] Reviews, images, NSFW check
+- [ ] Admin panel
+- [ ] Compare page, sources page, donations page, bg/en
+- [ ] Protocol document, optional deploy

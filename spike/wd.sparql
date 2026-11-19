@@ -1,0 +1,1 @@
+SELECT (COUNT(?p) AS ?n) WHERE { ?p wdt:P31 wd:Q19723451 . }
