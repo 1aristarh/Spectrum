@@ -16,6 +16,7 @@ def create_app(test_config=None):
         SQLALCHEMY_DATABASE_URI="sqlite:///" + os.path.join(app.instance_path, "spectrum.db"),
         MAX_CONTENT_LENGTH=8 * 1024 * 1024,
         PAGE_SIZE=24,
+        UPLOAD_DIR=os.path.join(os.path.dirname(app.root_path), "uploads"),
     )
     if test_config:
         app.config.update(test_config)
@@ -30,6 +31,10 @@ def create_app(test_config=None):
     from .blueprints.main import bp as main_bp
 
     app.register_blueprint(main_bp)
+
+    from . import security
+
+    security.init_app(app)
 
     @app.cli.command("update-data")
     def update_data():

@@ -70,10 +70,20 @@ page, data updates itself daily.
 - Wikidata field coverage still to be measured. DXOMARK/Wikidata name matching to be designed.
 - Hosting: PythonAnywhere free tier restricts outbound requests (affects the updater). Decide at the end.
 
+## Findings after building the importers
+- DXOMARK is the phone list: 396 phones since 2019 in one request (names, images, dates, camera/display/selfie scores).
+- **Wikidata matched only 13 of 396 phones** and has few fields (size, weight, storage, chipset, OS; no display,
+  battery or camera). Spec pages will be thin until we add a richer source (GSMArena, or hand entry).
+- iFixit has no score for many phones, especially 2026 models and some Samsung ones. Shown as "new".
+- **NSFW model vs Python 3.15:** `onnxruntime` has no 3.15 wheels yet (3.14 has). Until decided, the image checker
+  fails closed (uploads refused). Options: run the checker in a small Python 3.14 helper, use the heavy `torch`, or
+  move the project to 3.14.
+
 ## Progress
 - [x] Data source spike
 - [x] Skeleton: app factory, models, catalog with infinite scroll, phone page, sample data, tests
-- [ ] Wikidata + iFixit + DXOMARK importer and scheduler
+- [x] DXOMARK + Wikidata + iFixit importers, daily updater with retries, APScheduler (`SCHEDULER=1`), `flask update-data`
+- [x] Backend rules with tests: IP-hash bans, text/image moderation, review rules, admin actions (ban/warn/flag/log)
 - [ ] Auth, profiles, favorites
 - [ ] Reviews, images, NSFW check
 - [ ] Admin panel

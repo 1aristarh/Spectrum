@@ -1,0 +1,10 @@
+# Extra blocked words (one per line, lowercase). Cyrillic and Latin spellings. Extend freely.
+кур
+путка
+пикня
+мръсник
+боклук
+pizda
+putka
+kur
+mamata
