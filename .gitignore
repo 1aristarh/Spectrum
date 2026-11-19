@@ -6,3 +6,7 @@ instance/
 uploads/
 *.db
 spike/*.html
+spike/admin-password.txt
+spike/*.log
+spike/*.json
+spike/mock.js
