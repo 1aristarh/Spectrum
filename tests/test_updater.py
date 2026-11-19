@@ -239,3 +239,14 @@ def test_chip_variants_share_one_photo_but_different_phones_do_not(app):
     assert by["Galaxy S22 Ultra (Exynos)"].image_file == "u.webp"
     assert by["Galaxy S22 Ultra (Exynos)"].image_file != by["Galaxy S22 (Exynos)"].image_file  # Ultra is another phone
     assert by["Galaxy A54 5G"].image_file is None
+
+
+def test_phone_addresses_with_a_plus_sign_are_read():
+    """Regression: samsung_galaxy_s23+-12082.php was silently dropped, so every '+' phone looked missing."""
+    from spectrum.importers import gsmarena
+
+    html = ('<ul><li><a href="samsung_galaxy_s23-12083.php"><img><strong><span>Galaxy S23</span></strong></a></li>'
+            '<li><a href="samsung_galaxy_s23+-12082.php"><img><strong><span>Galaxy S23+</span></strong></a></li></ul>')
+    assert gsmarena.parse_listing(html) == [("Galaxy S23", "samsung_galaxy_s23-12083.php"),
+                                           ("Galaxy S23+", "samsung_galaxy_s23+-12082.php")]
+    assert gsmarena.pictures_path("samsung_galaxy_s23+-12082.php") == "samsung_galaxy_s23+-pictures-12082.php"

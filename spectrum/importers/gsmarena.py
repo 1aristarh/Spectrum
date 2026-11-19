@@ -42,7 +42,8 @@ def parse_brands(html):
 def parse_listing(html):
     """[(phone name, phone page path)] from one brand listing page."""
     return [(unescape(re.sub(r"<[^>]+>", "", n)).strip(), href)
-            for href, n in re.findall(r'<li>\s*<a href="([a-z0-9_]+-\d+\.php)">.*?<strong>(.*?)</strong>', html, re.S)]
+            # the address may contain a plus sign: samsung_galaxy_s23+-12082.php
+            for href, n in re.findall(r'<li>\s*<a href="([a-z0-9_+]+-\d+\.php)">.*?<strong>(.*?)</strong>', html, re.S)]
 
 
 def listing_url(slug, brand_id, page):
@@ -96,7 +97,7 @@ def fetch_specs(path):
 
 def pictures_path(phone_path):
     """'samsung_galaxy_s24-12773.php' -> 'samsung_galaxy_s24-pictures-12773.php'."""
-    m = re.fullmatch(r"([a-z0-9_]+)-(\d+)\.php", phone_path)
+    m = re.fullmatch(r"([a-z0-9_+]+)-(\d+)\.php", phone_path)
     return f"{m.group(1)}-pictures-{m.group(2)}.php" if m else None
 
 
