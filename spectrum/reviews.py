@@ -3,6 +3,7 @@ from pathlib import Path
 
 from .extensions import db
 from .models import Review, ReviewImage
+from . import strikes
 from .moderation import ModerationError, check_text, save_images
 
 CATEGORIES = ("camera", "battery", "display", "performance", "value")
@@ -26,12 +27,22 @@ def _ratings(values):
     return out
 
 
+def _checked_text(user, body):
+    """check_text, but swearing and link attempts count as strikes against the author."""
+    try:
+        return check_text(body)
+    except ModerationError as e:
+        if e.kind:
+            strikes.record(user, e.kind)
+        raise
+
+
 def create_review(user, phone, body, ratings, files, upload_dir, checker):
     if user.is_banned:
         raise ModerationError("Your account cannot post reviews.")
     if db.session.scalar(db.select(Review.id).where(Review.user_id == user.id, Review.phone_id == phone.id)):
         raise ModerationError("You already reviewed this phone. Edit your review instead.")
-    review = Review(user_id=user.id, phone_id=phone.id, body=check_text(body), **_ratings(ratings))
+    review = Review(user_id=user.id, phone_id=phone.id, body=_checked_text(user, body), **_ratings(ratings))
     names = save_images(files, upload_dir, checker)  # nothing is written if any image fails
     review.images = [ReviewImage(filename=n) for n in names]
     db.session.add(review)
@@ -42,7 +53,7 @@ def create_review(user, phone, body, ratings, files, upload_dir, checker):
 def edit_review(user, review, body, ratings):
     if review.user_id != user.id:
         raise ModerationError("You can only edit your own review.")
-    review.body = check_text(body)
+    review.body = _checked_text(user, body)
     for k, v in _ratings(ratings).items():
         setattr(review, k, v)
     db.session.commit()

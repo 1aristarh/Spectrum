@@ -58,6 +58,11 @@ page, data updates itself daily.
 
 ## Admin panel
 - Separate address, no 2FA. Front-page posts (Markdown, image optional, no drafts). Action log.
+- **Auto-flagging:** a user is flagged (private note, never an automatic ban) at 3 swearing attempts, 2 link attempts or 3
+  reports received. Swearing and links are blocked when posting and counted. Rudeness alone is not tracked or reportable
+  (report reasons: spam, swearing, link, other). Thresholds live in `spectrum/strikes.py`.
+- **Users are never listed.** Only the admin sees a user list. Other users are found only through search (2+ characters,
+  name prefix, banned users hidden) and open a public profile with their reviews.
 - Moderation: ban by account and by IP, permanent, flags (internal notes), warnings (visible to the user, no limit).
 - **IP handling:** raw IPs are never stored. A salted hash is stored so IP bans still work (decided to resolve
   "ban by IP" vs "do not store IPs"). Short privacy policy page needed.

@@ -31,18 +31,20 @@ const byId=id=>P.find(p=>p.id==id);
 const BRANDS=[...new Set(P.map(p=>p.brand))].sort();
 let REVIEWS={1:[{u:'mila_k',c:'#e0457b',s:[5,4,5,5,4],t:'Camera is the best I have used and the battery gets me through two days of normal use. Wish the case was cheaper.',likes:12,replies:[{u:'dev_ivan',t:'Agree on the camera. Battery drops fast on 5G for me.'}],imgs:2},{u:'tanya',c:'#2556ff',s:[4,3,5,5,3],t:'Great screen, solid performance. Repairability is poor for the price, but that is the whole brand.',likes:4,replies:[],imgs:0}]};
 const POSTS=[{tag:'Update',h:'We now track 400+ phones from 2019 on',p:'Specs, repairability and camera scores are merged and refreshed every day. Browse the full list in the catalog.',f:1},{tag:'Guide',h:'How we read repairability scores',p:'What the iFixit 1 to 10 scale means and why some phones have no score.'},{tag:'Site',h:'Donations are open',p:'Spectrum has no ads. If it saves you time, you can support it with a Revolut QR.'}];
-let USERS=[{id:1,n:'mila_k',e:'mila@example.com',r:2,st:'ok',w:0},{id:2,n:'dev_ivan',e:'ivan@example.com',r:1,st:'ok',w:1},{id:3,n:'spam_bot_77',e:'x77@example.net',r:9,st:'fl',w:2,note:'link spam in 5 reviews'},{id:4,n:'tanya',e:'tanya@example.com',r:1,st:'ok',w:0}];
-let REPORTS=[{id:1,u:'spam_bot_77',ph:'Pixel 9a',t:'Buy cheap watches at example.net !!!',why:'Spam'},{id:2,u:'dev_ivan',ph:'iPhone 15',t:'Honestly the worst battery. Do not buy.',why:'Rude'}];
+let USERS=[{id:1,n:'mila_k',e:'mila@example.com',r:2,st:'ok',w:0,sw:0,lk:0,rp:0},{id:2,n:'dev_ivan',e:'ivan@example.com',r:1,st:'ok',w:1,sw:1,lk:1,rp:1},{id:3,n:'spam_bot_77',e:'x77@example.net',r:9,st:'fl',w:2,sw:0,lk:3,rp:3,note:'auto: 3 x reports'},{id:4,n:'tanya',e:'tanya@example.com',r:1,st:'ok',w:0,sw:0,lk:0,rp:0},{id:5,n:'you_example',e:'you@example.com',r:1,st:'ok',w:0,sw:0,lk:0,rp:0}];
+const LIM={sw:3,lk:2,rp:3},LBL={sw:'swearing',lk:'links',rp:'reports'};
+function strike(u,k){u[k]++;if(u[k]>=LIM[k]&&u.st==='ok'){u.st='fl';u.note='auto: '+u[k]+' x '+LBL[k];LOG.unshift('System flagged '+u.n+' ('+u.note+')')}}
+let REPORTS=[{id:1,u:'spam_bot_77',ph:'Pixel 9a',t:'Buy cheap watches at example.net !!!',why:'Spam'},{id:2,u:'dev_ivan',ph:'iPhone 15',t:'Best price here: cheap-phones.example/iphone',why:'Link'}];
 let LOG=['Admin banned nobody yet. Actions you take here appear in this log.'];
 
 /* ---------- i18n ---------- */
 const I={en:{home:'Home',catalog:'Phones',compare:'Compare',sources:'Sources',donate:'Donate',admin:'Admin',signin:'Sign in',signup:'Create account',out:'Sign out',
  h:'Every phone. One place.',hp:'Specs, repairability and camera and display scores from public sources, merged and updated every day. No ads.',browse:'Browse phones',latest:'Latest phones',news:'From the team',all:'See all',
- search:'Search phones',sph:'Search phones and pages',sall:'See all results in the catalog',pg:'Pages',ph:'Phones',sug:'Suggestions',allb:'All brands',newest:'Newest',repair:'Repairability',camera:'Camera',name:'Name',loading:'Loading more',cmp:'Compare',clear:'Clear',
+ search:'Search phones',sph:'Search phones, pages and people',sall:'See all results in the catalog',pg:'Pages',ph:'Phones',sug:'Suggestions',allb:'All brands',newest:'Newest',repair:'Repairability',camera:'Camera',name:'Name',loading:'Loading more',cmp:'Compare',clear:'Clear',
  specs:'Specs',reviews:'Reviews',srcs:'Sources',write:'Write a review',fav:'Save',faved:'Saved',v360:'View 360°',rep:'Repairability',cam:'Camera',dsp:'Display',self:'Selfie',mine:'Our score'},
  bg:{home:'Начало',catalog:'Телефони',compare:'Сравнение',sources:'Източници',donate:'Дарения',admin:'Админ',signin:'Вход',signup:'Регистрация',out:'Изход',
  h:'Всеки телефон. На едно място.',hp:'Спецификации, ремонтопригодност и оценки за камера и дисплей от публични източници, обновявани всеки ден. Без реклами.',browse:'Разгледай телефоните',latest:'Най-нови телефони',news:'От екипа',all:'Виж всички',
- search:'Търси телефон',sph:'Търси телефони и страници',sall:'Виж всички резултати в каталога',pg:'Страници',ph:'Телефони',sug:'Предложения',allb:'Всички марки',newest:'Най-нови',repair:'Ремонтопригодност',camera:'Камера',name:'Име',loading:'Зареждане',cmp:'Сравни',clear:'Изчисти',
+ search:'Търси телефон',sph:'Търси телефони, страници и хора',sall:'Виж всички резултати в каталога',pg:'Страници',ph:'Телефони',sug:'Предложения',allb:'Всички марки',newest:'Най-нови',repair:'Ремонтопригодност',camera:'Камера',name:'Име',loading:'Зареждане',cmp:'Сравни',clear:'Изчисти',
  specs:'Спецификации',reviews:'Ревюта',srcs:'Източници',write:'Напиши ревю',fav:'Запази',faved:'Запазен',v360:'360° изглед',rep:'Ремонтопригодност',cam:'Камера',dsp:'Дисплей',self:'Селфи камера',mine:'Нашата оценка'}};
 const S={route:'home',lang:'en',role:'visitor',favs:new Set([1]),cmp:[],q:'',brand:'',sort:'newest',shown:8,tab:'specs',admTab:'posts',liked:new Set()};
 const t=k=>I[S.lang][k]||k;
@@ -96,7 +98,7 @@ function vPhone(id){const p=byId(id);if(!p)return '<p>Not found.</p>';
   ${rv.length?rv.map((r,i)=>`<article class="card rev"><header><span class="av" style="background:${r.c||'#2556ff'}">${r.u[0].toUpperCase()}</span><div><b>${esc(r.u)}</b><div class="stars">${stars(Math.round(r.s.reduce((a,b)=>a+b,0)/r.s.length))}</div></div></header>
   <div class="cats">${['Camera','Battery','Display','Performance','Value'].map((c,j)=>`<span class="pill">${c} ${r.s[j]}</span>`).join('')}</div><p style="margin:0">${esc(r.t)}</p>
   ${r.imgs?`<div class="imgs">${'<span>photo</span>'.repeat(r.imgs)}</div>`:''}${r.replies.map(x=>`<div class="reply"><b>${esc(x.u)}</b> ${esc(x.t)}</div>`).join('')}
-  <div class="acts"><button class="${S.liked.has(p.id+'-'+i)?'on':''}" data-a="like" data-k="${p.id}-${i}">▲ ${r.likes+(S.liked.has(p.id+'-'+i)?1:0)}</button><button data-a="reply">Reply</button><button data-a="report">Report</button></div></article>`).join(''):'<p style="color:var(--muted)">No reviews yet. Be the first.</p>'}`:''}
+  <div class="acts"><button class="${S.liked.has(p.id+'-'+i)?'on':''}" data-a="like" data-k="${p.id}-${i}">▲ ${r.likes+(S.liked.has(p.id+'-'+i)?1:0)}</button><button data-a="reply">Reply</button><button data-a="report" data-k="${p.id}-${i}">Report</button></div></article>`).join(''):'<p style="color:var(--muted)">No reviews yet. Be the first.</p>'}`:''}
  ${S.tab==='src'?`<div class="card" style="padding:18px;font-size:14px;display:grid;gap:10px"><div>Specifications: <a class="link" href="https://www.gsmarena.com" target="_blank" rel="noopener">GSMArena ↗</a></div><div>Camera and display scores: <a class="link" href="https://www.dxomark.com" target="_blank" rel="noopener">DXOMARK ↗</a></div><div>Repairability: <a class="link" href="https://www.ifixit.com" target="_blank" rel="noopener">iFixit ↗</a></div><div>360° view: <a class="link" href="https://www.phonearena.com" target="_blank" rel="noopener">PhoneArena ↗</a></div></div>`:''}
  </div></div></div>`}
 
@@ -116,8 +118,8 @@ function vAdmin(){if(S.role!=='admin')return `<div class="view card" style="padd
  let body='';
  if(S.admTab==='posts')body=`<div class="two"><div class="card" style="padding:18px"><h3 style="margin-bottom:10px">New post</h3><label class="l" for="pt" style="margin-top:0">Title</label><input class="field" id="pt" value="Pixel 10a is in the catalog"><label class="l" for="pb">Text (Markdown)</label><textarea class="field" id="pb" rows="7">## What's new\nWe added **Pixel 10a** with full specs and iFixit score.\n\nSee it in the catalog.</textarea><div class="row" style="margin-top:12px"><button class="btn" data-a="publish">Publish to front page</button><span style="color:var(--muted);font-size:13px">Image optional · no drafts</span></div></div>
   <div><div class="eyebrow" style="margin-bottom:8px">Live preview</div><div class="card prev" id="prev"></div></div></div>`;
- if(S.admTab==='users')body=`<div class="card tblwrap"><table class="tbl"><tr><th>User</th><th>Status</th><th>Warnings</th><th>Reviews</th><th>Actions</th></tr>${USERS.map(u=>`<tr><td><b>${u.n}</b><div style="color:var(--muted);font-size:12px">${u.e}${u.note?' · note: '+esc(u.note):''}</div></td><td><span class="st ${u.st}">${{ok:'Active',fl:'Flagged',bn:'Banned'}[u.st]}</span></td><td>${u.w}</td><td>${u.r}</td>
-  <td><div class="row" style="gap:6px">${u.st==='bn'?`<button class="btn sm ghost" data-a="unban" data-id="${u.id}">Unban</button>`:`<button class="btn sm ghost" data-a="warn" data-id="${u.id}">Warn</button><button class="btn sm ghost" data-a="flag" data-id="${u.id}">${u.st==='fl'?'Unflag':'Flag'}</button><button class="btn sm danger" data-a="ban" data-id="${u.id}">Ban account + IP</button>`}</div></td></tr>`).join('')}</table></div><p style="color:var(--muted);font-size:13px;margin-top:10px">Bans are permanent. IPs are stored only as a salted hash. Flags are private notes. Warnings are shown to the user.</p>`;
+ if(S.admTab==='users')body=`<div class="card tblwrap"><table class="tbl"><tr><th>User</th><th>Status</th><th>Warnings</th><th title="swearing / links / reports">Strikes</th><th>Reviews</th><th>Actions</th></tr>${USERS.map(u=>`<tr><td><b>${u.n}</b><div style="color:var(--muted);font-size:12px">${u.e}${u.note?' · note: '+esc(u.note):''}</div></td><td><span class="st ${u.st}">${{ok:'Active',fl:'Flagged',bn:'Banned'}[u.st]}</span></td><td>${u.w}</td><td title="swearing / links / reports">${u.sw} / ${u.lk} / ${u.rp}</td><td>${u.r}</td>
+  <td><div class="row" style="gap:6px">${u.st==='bn'?`<button class="btn sm ghost" data-a="unban" data-id="${u.id}">Unban</button>`:`<button class="btn sm ghost" data-a="warn" data-id="${u.id}">Warn</button><button class="btn sm ghost" data-a="flag" data-id="${u.id}">${u.st==='fl'?'Unflag':'Flag'}</button><button class="btn sm danger" data-a="ban" data-id="${u.id}">Ban account + IP</button>`}</div></td></tr>`).join('')}</table></div><p style="color:var(--muted);font-size:13px;margin-top:10px">Strikes = swearing / links / reports. A user is flagged automatically at 3 swearing attempts, 2 link attempts or 3 reports. Rudeness alone is not tracked. Flags are private notes and never ban anyone by themselves. Bans are permanent; IPs are stored only as a salted hash. Warnings are shown to the user.</p>`;
  if(S.admTab==='reports')body=REPORTS.length?REPORTS.map(r=>`<div class="card rev"><div class="row" style="justify-content:space-between"><b>${r.u} on ${r.ph}</b><span class="st fl">${r.why}</span></div><p style="margin:8px 0">${esc(r.t)}</p><div class="row"><button class="btn sm ghost" data-a="dismissr" data-id="${r.id}">Dismiss</button><button class="btn sm" data-a="delr" data-id="${r.id}">Delete review</button></div></div>`).join(''):'<p style="color:var(--muted)">No open reports.</p>';
  if(S.admTab==='log')body=`<div class="card" style="padding:6px 18px">${LOG.map(l=>`<div style="padding:10px 0;border-bottom:1px solid var(--line);font-size:14px">${esc(l)}</div>`).join('')}</div>`;
  return `<div class="view"><h1 style="font-size:34px;margin-bottom:14px">Admin</h1><div class="tabs">${tabs.map(([k,l])=>`<button class="${S.admTab===k?'on':''}" data-a="atab" data-v="${k}">${l}</button>`).join('')}</div>${body}</div>`}
@@ -162,7 +164,7 @@ function shell(){const items=[['home','home'],['catalog','catalog'],['compare','
  $('#langbtn').textContent=S.lang.toUpperCase();$('#stxt').textContent=S.lang==='bg'?'Търсене':'Search';$('#kbd').textContent=/Mac|iPhone|iPad/i.test(navigator.platform)?'⌘K':'Ctrl K';
  ['visitor','user','admin'].forEach(r=>$('#r-'+r).classList.toggle('on',S.role===r));
  const tr=$('#tray');tr.classList.toggle('show',S.cmp.length>0&&cur!=='compare');tr.innerHTML=`<span><b>${S.cmp.length}</b> to compare</span><button class="btn sm" data-a="gocmp">${t('compare')}</button><button class="btn sm ghost" data-a="clrcmp">${t('clear')}</button>`}
-function render(){const [r,id]=S.route.split('-');shell();const v={home:vHome,catalog:vCatalog,phone:()=>vPhone(id),compare:vCompare,profile:()=>S.role==='visitor'?vHome():vProfile(),admin:vAdmin,donate:vDonate,sources:vSources}[r]||vHome;
+function render(){const [r,id]=S.route.split('-');shell();const v={home:vHome,catalog:vCatalog,phone:()=>vPhone(id),compare:vCompare,profile:()=>S.role==='visitor'?vHome():vProfile(),admin:vAdmin,donate:vDonate,sources:vSources,user:()=>vUser(id)}[r]||vHome;
  $('#app').innerHTML=v()+`<footer style="margin-top:60px">Spectrum · Mockup with sample data · no ads · data from GSMArena, DXOMARK, iFixit, Wikidata</footer>`;
  if(r==='catalog'){watch()} if(r==='admin'&&S.admTab==='posts')prev()}
 function prev(){const b=$('#pb'),p=$('#prev');if(!b)return;const u=()=>p.innerHTML='<h1>'+esc($('#pt').value)+'</h1>'+md(b.value);u();b.oninput=u;$('#pt').oninput=u}
@@ -191,7 +193,8 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!
  if(a==='write'){if(S.role==='visitor')return authModal('in');return reviewModal(id)}
  if(a==='like'){if(S.role==='visitor')return authModal('in');const k=el.dataset.k;S.liked.has(k)?S.liked.delete(k):S.liked.add(k);return render()}
  if(a==='reply'){if(S.role==='visitor')return authModal('in');return toast('Reply box would open here')}
- if(a==='report'){if(S.role==='visitor')return authModal('in');return toast('Report sent to the admin')}
+ if(a==='report'){if(S.role==='visitor')return authModal('in');return reportModal(el.dataset.k)}
+ if(a==='sendreport'){const r=document.querySelector('input[name=why]:checked');if(!r)return $('#repmsg').innerHTML='<div class="msg err">Pick a reason.</div>';const [pid,ix]=el.dataset.k.split('-'),rv=(REVIEWS[pid]||[])[ix],u=rv&&USERS.find(x=>x.n===rv.u);if(u&&u.n!=='you_example'){strike(u,'rp');REPORTS.unshift({id:Date.now(),u:u.n,ph:byId(pid).name,t:rv.t,why:r.value})}closeM();return toast('Report sent to the admin')}
  if(a==='v360')return v360(id);
  if(a==='auth')return authModal(v);
  if(a==='login'||a==='signup'||a==='google'){if(a==='signup')return authModal('up',2);S.role='user';closeM();return render()}
@@ -202,7 +205,8 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!
  if(a==='submitrev'){const m=$('#rmsg'),txt=$('#rt').value.trim();
   if(!Object.keys(draft.s).length)return m.innerHTML='<div class="msg err">Rate at least one category.</div>';
   if(txt.length<10)return m.innerHTML='<div class="msg err">Review is too short (minimum 10 characters).</div>';
-  if(/shit|fuck/i.test(txt))return m.innerHTML='<div class="msg err">Please remove offensive language.</div>';
+  const me=USERS.find(x=>x.n==='you_example');if(/(https?:\/\/|www\.|\b[a-z0-9-]+\.(com|net|org|io|bg|ru|info|xyz|shop)\b)/i.test(txt)){strike(me,'lk');return m.innerHTML='<div class="msg err">Links are not allowed in reviews.</div>'}
+  if(/shit|fuck/i.test(txt)){strike(me,'sw');return m.innerHTML='<div class="msg err">Please remove offensive language.</div>'}
   const sc=['Camera','Battery','Display','Performance','Value'].map(c=>draft.s[c]||3);(REVIEWS[id]=REVIEWS[id]||[]).unshift({u:'you_example',c:'#17895a',s:sc,t:txt,likes:0,replies:[],imgs:draft.files.length});closeM();S.tab='reviews';toast('Review posted');return render()}
  if(a==='goadmin'){location.hash='admin';return}
  if(a==='gocmp'){location.hash='compare';return}
@@ -219,6 +223,12 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!
  if(a==='unban'){u.st='ok';LOG.unshift(`Admin unbanned ${u.n}`);return render()}
  if(a==='dismissr'||a==='delr'){REPORTS=REPORTS.filter(r=>r.id!==id);LOG.unshift(a==='delr'?'Admin deleted a reported review':'Admin dismissed a report');return render()}
 });
+function reportModal(k){modal('<h2>Report this review</h2><div class="sub">Tell the admin what is wrong. Disagreeing or a harsh opinion is not a reason to report.</div>'+[['Spam','Spam or advertising'],['Swearing','Swearing or offensive words'],['Link','Contains a link'],['Other','Something else']].map(([v,l])=>'<label class="row" style="padding:10px 12px;border:1px solid var(--line);border-radius:10px;margin-bottom:8px;gap:10px"><input type="radio" name="why" value="'+v+'"> '+l+'</label>').join('')+'<div id="repmsg"></div><div class="row" style="margin-top:12px"><button class="btn" data-a="sendreport" data-k="'+k+'" style="flex:1">Send report</button><button class="btn ghost" data-a="closemx">Cancel</button></div>')}
+function vUser(id){const u=USERS.find(x=>x.id==id);if(!u||u.st==='bn')return '<div class="view card" style="padding:26px"><h2>User not found</h2></div>';
+ const mine=[];Object.entries(REVIEWS).forEach(([pid,list])=>list.forEach(r=>{if(r.u===u.n)mine.push([byId(pid),r])}));
+ return '<div class="view" style="max-width:720px"><div class="row" style="gap:16px;margin-bottom:22px"><span class="av" style="width:64px;height:64px;font-size:24px;background:#2556ff">'+esc(u.n[0].toUpperCase())+'</span><div><h1 style="font-size:28px">'+esc(u.n)+'</h1><div style="color:var(--muted)">Member since 2026 · '+mine.length+' review'+(mine.length===1?'':'s')+'</div></div></div>'
+ +'<div class="sec" style="margin-top:0"><div class="head"><h2>Reviews</h2></div>'+(mine.length?mine.map(([p,r])=>'<article class="card rev"><a class="link" href="#phone-'+p.id+'">'+esc(p.brand+' '+p.name)+'</a><div class="stars">'+stars(Math.round(r.s.reduce((a,b)=>a+b,0)/r.s.length))+'</div><p style="margin:6px 0 0">'+esc(r.t)+'</p></article>').join(''):'<p style="color:var(--muted)">No reviews yet.</p>')+'</div>'
+ +'<p style="color:var(--muted);font-size:13px;margin-top:22px">Profiles are not listed anywhere on Spectrum. They can only be found with search.</p></div>'}
 /* ---------- search palette ---------- */
 let sRes=[],sIdx=0,sQ='';
 function hi(s,q){if(!q)return esc(s);const i=s.toLowerCase().indexOf(q.toLowerCase());return i<0?esc(s):esc(s.slice(0,i))+'<mark>'+esc(s.slice(i,i+q.length))+'</mark>'+esc(s.slice(i+q.length))}
@@ -227,11 +237,12 @@ function sItems(q){q=q.trim();const toks=q.toLowerCase().split(/\s+/).filter(Boo
  const pg=pages.filter(([r,l])=>!toks.length||toks.every(k=>l.toLowerCase().includes(k))).map(([r,l])=>({g:t('pg'),label:l,sub:'#'+r,href:r}));
  let ph=P.filter(p=>toks.every(k=>(p.brand+' '+p.name+' '+p.chip+' '+p.year).toLowerCase().includes(k)));
  ph=(toks.length?ph:[...P].sort((a,b)=>b.year-a.year||b.id-a.id)).slice(0,toks.length?6:4).map(p=>({g:toks.length?t('ph'):t('sug'),label:p.brand+' '+p.name,sub:p.year+' · '+p.chip+(p.repair!=null?' · repair '+p.repair+'/10':''),href:'phone-'+p.id,p}));
- const out=[...ph,...pg.slice(0,toks.length?3:5)];
+ const nq=q.replace(/^@/,'').toLowerCase(),people=nq.length>=2?USERS.filter(u=>u.st!=='bn'&&u.n.toLowerCase().startsWith(nq)).slice(0,5).map(u=>({g:'People',label:u.n,sub:u.r+(u.r===1?' review':' reviews'),href:'user-'+u.id,u})):[];
+ const out=[...ph,...people,...pg.slice(0,toks.length?3:5)];
  if(toks.length)out.push({g:'',label:t('sall'),sub:'"'+q+'"',all:q});return out}
 function drawSearch(){const box=$('#sres');if(!box)return;let g=null,h='';
  sRes.forEach((r,i)=>{if(r.g!==g&&r.g){h+='<div class="pgrp">'+r.g+'</div>'}g=r.g;
-  const th=r.p?'<span class="th">'+phoneSvg(r.p)+'</span>':'<span class="th" style="font-size:15px">'+(r.all!==undefined?'↳':'→')+'</span>';
+  const th=r.u?'<span class="th" style="border-radius:50%;font-weight:700">'+esc(r.u.n[0].toUpperCase())+'</span>':r.p?'<span class="th">'+phoneSvg(r.p)+'</span>':'<span class="th" style="font-size:15px">'+(r.all!==undefined?'↳':'→')+'</span>';
   h+='<button class="pit '+(i===sIdx?'on':'')+'" data-a="pick" data-i="'+i+'" data-ix="'+i+'" role="option">'+th+'<span class="tx"><b>'+hi(r.label,r.all!==undefined?'':sQ.trim().split(/\s+/)[0]||'')+'</b><small>'+esc(r.sub)+'</small></span><span class="go">↵</span></button>'});
  box.innerHTML=h||'<div class="pgrp">No results</div>';const on=box.querySelector('.pit.on');if(on)on.scrollIntoView({block:'nearest'})}
 function openSearch(){if($('#sq')){return closeM()}

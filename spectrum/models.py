@@ -53,6 +53,9 @@ class User(UserMixin, db.Model):
     flagged = db.Column(db.Boolean, default=False)
     flag_note = db.Column(db.Text)
     ip_hash = db.Column(db.String(64))  # salted hash, never the raw IP
+    swear_count = db.Column(db.Integer, default=0, nullable=False)  # blocked swearing attempts
+    link_count = db.Column(db.Integer, default=0, nullable=False)  # blocked link attempts
+    report_count = db.Column(db.Integer, default=0, nullable=False)  # reports received on their reviews
     created_at = db.Column(db.DateTime, default=utcnow)
 
     reviews = db.relationship("Review", back_populates="user", cascade="all, delete-orphan")
@@ -119,9 +122,10 @@ class Report(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     review_id = db.Column(db.ForeignKey("review.id"), nullable=False)
     reporter_id = db.Column(db.ForeignKey("user.id"), nullable=False)
-    reason = db.Column(db.String(300))
+    reason = db.Column(db.String(20), nullable=False)  # spam / swearing / link / other (no "rude")
     resolved = db.Column(db.Boolean, default=False)
     created_at = db.Column(db.DateTime, default=utcnow)
+    __table_args__ = (db.UniqueConstraint("review_id", "reporter_id"),)
 
 
 class Warning(db.Model):

@@ -21,7 +21,21 @@ profanity.add_censor_words([  # ... plus our Bulgarian one
 
 
 class ModerationError(ValueError):
-    """Raised with a user-facing message when content is rejected."""
+    """Raised with a user-facing message when content is rejected.
+
+    `kind` is "swear" or "link" when the rejection should count as a strike against the author.
+    """
+
+    def __init__(self, message, kind=None):
+        super().__init__(message)
+        self.kind = kind
+
+
+LINK_RE = re.compile(r"(https?://|www\.|\b[a-z0-9-]+\.(com|net|org|io|bg|ru|info|biz|xyz|shop|link)\b)", re.I)
+
+
+def contains_link(text):
+    return bool(LINK_RE.search(text or ""))
 
 
 def check_text(text, *, min_len=10, max_len=4000):
@@ -30,8 +44,10 @@ def check_text(text, *, min_len=10, max_len=4000):
         raise ModerationError(f"Review is too short (minimum {min_len} characters).")
     if len(text) > max_len:
         raise ModerationError(f"Review is too long (maximum {max_len} characters).")
+    if contains_link(text):
+        raise ModerationError("Links are not allowed in reviews.", kind="link")
     if profanity.contains_profanity(text):
-        raise ModerationError("Please remove offensive language.")
+        raise ModerationError("Please remove offensive language.", kind="swear")
     return text
 
 
