@@ -184,7 +184,8 @@ footer{border-top:1px solid var(--line);padding-block:26px 90px;color:var(--mute
 .mnav{display:none;position:fixed;left:0;right:0;bottom:0;z-index:55;background:color-mix(in srgb,var(--surface) 90%,transparent);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:6px max(8px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px));justify-content:space-around}
 .mnav a{padding:8px 12px;text-decoration:none;font-size:12px;font-weight:600;color:var(--muted);border-radius:10px}
 .mnav a.on{color:var(--accent)}
-@media (max-width:860px){@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (max-width:860px){.tray{bottom:calc(130px + env(safe-area-inset-bottom,0px))}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 /* star rating input */
 .rate{display:inline-flex;flex-direction:row-reverse}
@@ -209,8 +210,12 @@ dialog.confirm::backdrop{background:rgba(5,8,14,.55);backdrop-filter:blur(3px)}
 dialog.confirm p{margin:0 0 18px;font-size:15px;line-height:1.5}
 dialog.confirm .row{justify-content:flex-end}
 
-/* phone photos: cut-out PNG/WebP on the card colour, with a soft shadow so dark phones stay visible in dark mode */
-.phone-photo{height:92%;max-width:92%;object-fit:contain;filter:drop-shadow(0 8px 14px rgba(0,0,0,.22));transition:transform .35s}
-.pc:hover .phone-photo{transform:scale(1.05) rotate(-1.5deg)}
-.phone-ph{height:70%;max-width:70%}
-.pit .th .phone-photo{height:34px;filter:none}.pit .th .phone-ph{height:30px}
+/* phone photos. The box has a fixed 4:5 shape and the picture is pinned inside it (absolute + contain), so a big source
+   image can never overflow and get clipped (which looked like a zoom into the camera). */
+.shot{position:relative}
+.phone-photo{position:absolute;inset:5%;width:90%;height:90%;object-fit:contain;filter:drop-shadow(0 8px 14px rgba(0,0,0,.22));transition:transform .35s}
+.pc:hover .phone-photo{transform:scale(1.04)}
+.phone-ph{position:absolute;inset:15%;width:70%;height:70%}
+.pit .th{position:relative}
+.pit .th .phone-photo{inset:0;width:100%;height:100%;filter:none;transition:none}
+.pit .th .phone-ph{inset:10%;width:80%;height:80%}
