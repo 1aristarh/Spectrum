@@ -205,3 +205,21 @@ def test_poco_and_black_shark_are_found_under_xiaomi(app):
     updater.sync_gsmarena(brands=lambda: {"xiaomi": ("xiaomi", "80")}, listing=lambda s, b: listing, specs=lambda path: {}, pause=0)
     got = {p.name: p.gsmarena_url.rsplit("/", 1)[-1] for p in db.session.scalars(db.select(Phone))}
     assert got == {"X3 NFC": "poco-1.php", "Black Shark 3 Pro": "bs3pro-2.php"}
+
+
+def test_loose_match_ignores_5g_but_never_guesses_between_two(app):
+    updater.sync_dxomark([
+        {**ROW, "brand": "Samsung", "model": "Galaxy A54 5G", "name": "Samsung Galaxy A54 5G"},
+        {**ROW, "brand": "Samsung", "model": "Galaxy S10 5G", "name": "Samsung Galaxy S10 5G"},
+        {**ROW, "brand": "Honor", "model": "Magic6 Lite (5300 mAh)", "name": "Honor Magic6 Lite (5300 mAh)"}])
+    samsung = [("Galaxy A54", "a54-1.php"), ("Galaxy S10", "s10-2.php"), ("Galaxy S10+", "s10p-3.php")]  # no "S10 5G" entry
+    honor = [("Magic6 Lite", "m6l-9.php")]
+    updater.sync_gsmarena(brands=lambda: {"samsung": ("samsung", "9"), "honor": ("honor", "121")},
+                          listing=lambda s, b: honor if s == "honor" else samsung, specs=lambda path: {}, pause=0)
+    got = {p.name: (p.gsmarena_url or "").rsplit("/", 1)[-1] for p in db.session.scalars(db.select(Phone))}
+    assert got["Galaxy A54 5G"] == "a54-1.php" and got["Magic6 Lite (5300 mAh)"] == "m6l-9.php"
+    assert got["Galaxy S10 5G"] == "s10-2.php"  # only one loose candidate ("S10"; "S10+" has a plus), so it is accepted
+    both = [("Galaxy S10", "s10-2.php"), ("Galaxy S10 LTE", "s10l-4.php")]
+    from spectrum import updater as u
+    p = db.session.scalar(db.select(Phone).where(Phone.name == "Galaxy S10 5G"))
+    assert u._match_listing(p, both) is None  # two loose candidates: refuse to guess

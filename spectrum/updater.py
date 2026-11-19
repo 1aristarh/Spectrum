@@ -104,10 +104,19 @@ GSMARENA_RECHECK = timedelta(days=90)
 CHIP_VARIANT = re.compile(r"\s*\((?:[^)]*(?:exynos|snapdragon|mediatek|dimensity|qualcomm|global|china)[^)]*)\)", re.I)
 
 
-def _match_listing(p, listing):
-    """Find this phone's GSMArena page in a brand listing by comparing normalised names.
+def _loose(s):
+    """Name without bracket notes and without 5G/LTE/4G labels: 'Galaxy A54 5G' -> 'galaxya54'."""
+    s = re.sub(r"\([^)]*\)", " ", s or "")
+    s = re.sub(r"\b(?:5g|4g|lte)\b", " ", s, flags=re.I)
+    return gsmarena.norm(s)
 
-    A chip variant such as "(Exynos)" is dropped: GSMArena lists one entry for such phones.
+
+def _match_listing(p, listing):
+    """Find this phone's GSMArena page in a brand listing.
+
+    1) exact normalised name (a chip variant such as "(Exynos)" is dropped, GSMArena lists one entry for those);
+    2) otherwise a loose match that ignores 5G/LTE labels and bracket notes, accepted only if exactly ONE entry fits,
+       so "Galaxy S10" is never confused with "Galaxy S10 5G".
     """
     plain = CHIP_VARIANT.sub("", p.name).strip()
     wanted = {gsmarena.norm(p.name), gsmarena.norm(p.full_name), gsmarena.norm(plain), gsmarena.norm(_full(p.brand, plain))}
@@ -115,10 +124,29 @@ def _match_listing(p, listing):
         n = gsmarena.norm(name)
         if n in wanted or gsmarena.norm(p.brand) + n in wanted:
             return href
-    return None
+    loose_wanted = {_loose(p.name), _loose(p.full_name)}
+    hits = {href for name, href in listing if _loose(name) in loose_wanted or _loose(_full(p.brand, name)) in loose_wanted}
+    return hits.pop() if len(hits) == 1 else None
 
 
-def sync_gsmarena(brands=gsmarena.fetch_brands, listing=gsmarena.fetch_listing, specs=gsmarena.fetch_specs,
+def cached_listing(slug, brand_id, max_age=timedelta(days=3)):
+    """Brand listing from disk if it is fresh, otherwise read it from GSMArena (dozens of polite requests) and save it."""
+    import json
+    import os
+
+    path = os.path.join(current_app.instance_path, "gsmarena_listings", f"{slug}-{brand_id}.json")
+    try:
+        if datetime.now() - datetime.fromtimestamp(os.path.getmtime(path)) < max_age:
+            return [tuple(r) for r in json.load(open(path, encoding="utf8"))]
+    except (OSError, ValueError):
+        pass
+    rows = gsmarena.fetch_listing(slug, brand_id)
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    json.dump(rows, open(path, "w", encoding="utf8"))
+    return rows
+
+
+def sync_gsmarena(brands=gsmarena.fetch_brands, listing=cached_listing, specs=gsmarena.fetch_specs,
                   pause=3.0, now=None):
     """Find GSMArena pages via brand listings, then read specs for a batch of phones. Stops cleanly if blocked."""
     now = (now or datetime.now(timezone.utc)).replace(tzinfo=None)
