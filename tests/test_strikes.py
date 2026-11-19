@@ -89,3 +89,24 @@ def test_users_are_only_found_by_search_never_listed(app):
     assert strikes.find_users("") == [] and strikes.find_users("m") == []  # no listing, no one-letter browsing
     assert [u.username for u in strikes.find_users("mil")] == ["mila_k", "milan"]  # banned users are hidden
     assert [u.username for u in strikes.find_users("@tan")] == ["tanya"]
+
+
+def test_attention_list_only_shows_flagged_reported_or_warned(app, phone, tmp_path):
+    from spectrum import admin_actions
+
+    admin = mkuser("root")
+    admin.is_admin = True
+    clean, flagged, reported, warned, banned = (mkuser(n) for n in ("clean", "flag_me", "rep_me", "warn_me", "ban_me"))
+    admin_actions.flag_user(admin, flagged, "watch")
+    r = reviews.create_review(reported, phone, "Fine phone, decent battery life.", {"camera": 4}, [], tmp_path, AllowAllChecker())
+    strikes.report_review(clean, r, "spam")
+    admin_actions.warn_user(admin, warned, "be nice")
+    admin_actions.ban_user(admin, banned, "spam")
+    names = lambda kind: sorted(u.username for u in admin_actions.users_needing_attention(kind))
+    assert names("attention") == ["flag_me", "rep_me", "warn_me"]  # no clean users, no banned ones
+    assert names("flagged") == ["flag_me"] and names("reported") == ["rep_me"] and names("warned") == ["warn_me"]
+    assert names("banned") == ["ban_me"]
+    admin_actions.dismiss_reports(admin, reported)
+    assert reported.report_count == 0 and "rep_me" not in names("attention")
+    with pytest.raises(ValueError):
+        admin_actions.users_needing_attention("everyone")

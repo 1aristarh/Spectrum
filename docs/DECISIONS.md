@@ -61,6 +61,9 @@ page, data updates itself daily.
 - **Auto-flagging:** a user is flagged (private note, never an automatic ban) at 3 swearing attempts, 2 link attempts or 3
   reports received. Swearing and links are blocked when posting and counted. Rudeness alone is not tracked or reportable
   (report reasons: spam, swearing, link, other). Thresholds live in `spectrum/strikes.py`.
+- **Admin works with people, not review text.** The Users tab opens on "Needs attention": only users who are flagged,
+  reported or warned (filters: flagged / reported / warned / banned), with strike counts and a report-reason breakdown.
+  Clean users appear only when searched for. There is no reviews/reports queue in the admin panel.
 - **Users are never listed.** Only the admin sees a user list. Other users are found only through search (2+ characters,
   name prefix, banned users hidden) and open a public profile with their reviews.
 - Moderation: ban by account and by IP, permanent, flags (internal notes), warnings (visible to the user, no limit).

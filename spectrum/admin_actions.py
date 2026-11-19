@@ -1,6 +1,6 @@
 """Moderation actions an admin can take. Every action is written to the admin log."""
 from .extensions import db
-from .models import AdminLog, IpBan, Warning
+from .models import AdminLog, IpBan, Report, Review, User, Warning
 
 
 def _log(admin, action, detail):
@@ -54,4 +54,36 @@ def flag_user(admin, user, note, flagged=True):
     _require_admin(admin)
     user.flagged, user.flag_note = flagged, note
     _log(admin, "flag" if flagged else "unflag", f"user {user.id}: {note}")
+    db.session.commit()
+
+
+ATTENTION_KINDS = ("attention", "flagged", "reported", "warned", "banned")
+
+
+def users_needing_attention(kind="attention"):
+    """The admin's working list: only people who are flagged, reported or warned (banned ones under their own filter).
+
+    Clean users never appear here; the admin finds them through search like everyone else.
+    """
+    if kind not in ATTENTION_KINDS:
+        raise ValueError(f"kind must be one of {ATTENTION_KINDS}")
+    warned = db.select(Warning.user_id).distinct()
+    cond = {
+        "flagged": (User.flagged.is_(True)) & (User.is_banned.is_(False)),
+        "reported": (User.report_count > 0) & (User.is_banned.is_(False)),
+        "warned": User.id.in_(warned) & (User.is_banned.is_(False)),
+        "banned": User.is_banned.is_(True),
+    }
+    cond["attention"] = (cond["flagged"]) | (cond["reported"]) | (cond["warned"])
+    return list(db.session.scalars(
+        db.select(User).where(cond[kind]).order_by(User.report_count.desc(), User.swear_count.desc(), User.username)))
+
+
+def dismiss_reports(admin, user):
+    """Admin looked at the reports and found nothing: clear the report count and close the reports."""
+    _require_admin(admin)
+    for rep in db.session.scalars(db.select(Report).join(Review, Report.review_id == Review.id).where(Review.user_id == user.id)):
+        rep.resolved = True
+    user.report_count = 0
+    _log(admin, "dismiss_reports", f"user {user.id}")
     db.session.commit()
