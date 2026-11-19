@@ -1,0 +1,7 @@
+SELECT ?p ?pLabel ?mfrLabel ?date WHERE {
+  ?p wdt:P31 wd:Q19723451 .
+  OPTIONAL { ?p wdt:P176 ?mfr . }
+  OPTIONAL { ?p wdt:P577 ?date . }
+  FILTER(BOUND(?date) && ?date >= "2019-01-01T00:00:00Z"^^xsd:dateTime)
+  SERVICE wikibase:label { bd:serviceParam wikibase:language "en". }
+} ORDER BY DESC(?date) LIMIT 400

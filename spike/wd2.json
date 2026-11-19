@@ -1,0 +1,1851 @@
+{
+  "head" : {
+    "vars" : [ "p", "pLabel", "mfrLabel", "date" ]
+  },
+  "results" : {
+    "bindings" : [ {
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q141393905"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "iPhone 18 Pro Max"
+      },
+      "date" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2026-09-09T00:00:00Z"
+      }
+    }, {
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q139719408"
+      },
+      "pLabel" : {
+        "type" : "literal",
+        "value" : "Q139719408"
+      },
+      "date" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2026-06-26T00:00:00Z"
+      },
+      "mfrLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Sony Mobile Communications"
+      }
+    }, {
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q139719408"
+      },
+      "pLabel" : {
+        "type" : "literal",
+        "value" : "Q139719408"
+      },
+      "date" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2026-05-26T00:00:00Z"
+      },
+      "mfrLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Sony Mobile Communications"
+      }
+    }, {
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q137793862"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Samsung Galaxy S26 Ultra"
+      },
+      "date" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2026-03-11T00:00:00Z"
+      },
+      "mfrLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Samsung Electronics"
+      }
+    }, {
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q137645204"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Honor Power2"
+      },
+      "date" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2026-01-05T00:00:00Z"
+      },
+      "mfrLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Honor"
+      }
+    }, {
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q140421681"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "iPhone 18 Pro"
+      },
+      "date" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2026-01-01T00:00:00Z"
+      },
+      "mfrLabel" : {
+        "type" : "literal",
+        "value" : "Q463094"
+      }
+    }, {
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q137382448"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Huawei Mate 80"
+      },
+      "date" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2025-11-25T00:00:00Z"
+      },
+      "mfrLabel" : {
+        "type" : "literal",
+        "value" : "Q125028580"
+      }
+    }, {
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q136193312"
+      },
+      "pLabel" : {
+        "type" : "literal",
+        "value" : "Q136193312"
+      },
+      "date" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2025-09-19T00:00:00Z"
+      },
+      "mfrLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Apple Inc."
+      }
+    }, {
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q136193312"
+      },
+      "pLabel" : {
+        "type" : "literal",
+        "value" : "Q136193312"
+      },
+      "date" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2025-09-19T00:00:00Z"
+      },
+      "mfrLabel" : {
+        "type" : "literal",
+        "value" : "Q463094"
+      }
+    }, {
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q136193477"
+      },
+      "pLabel" : {
+        "type" : "literal",
+        "value" : "Q136193477"
+      },
+      "date" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2025-09-19T00:00:00Z"
+      },
+      "mfrLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Apple Inc."
+      }
+    }, {
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q136193477"
+      },
+      "pLabel" : {
+        "type" : "literal",
+        "value" : "Q136193477"
+      },
+      "date" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2025-09-19T00:00:00Z"
+      },
+      "mfrLabel" : {
+        "type" : "literal",
+        "value" : "Q463094"
+      }
+    }, {
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q136203050"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "iPhone 17 Pro Max"
+      },
+      "date" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2025-09-19T00:00:00Z"
+      },
+      "mfrLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Apple Inc."
+      }
+    }, {
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q136203050"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "iPhone 17 Pro Max"
+      },
+      "date" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2025-09-19T00:00:00Z"
+      },
+      "mfrLabel" : {
+        "type" : "literal",
+        "value" : "Q463094"
+      }
+    }, {
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q131990724"
+      },
+      "pLabel" : {
+        "type" : "literal",
+        "value" : "Q131990724"
+      },
+      "date" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2025-03-01T00:00:00Z"
+      },
+      "mfrLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Nothing Technology Ltd."
+      }
+    }, {
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q137427237"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Zinwa Q25"
+      },
+      "date" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2025-01-01T00:00:00Z"
+      }
+    }, {
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q131345481"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Huawei Mate 70"
+      },
+      "date" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2024-11-26T00:00:00Z"
+      },
+      "mfrLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Huawei"
+      }
+    }, {
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q125449394"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Redmi Turbo 3"
+      },
+      "date" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2024-04-10T00:00:00Z"
+      },
+      "mfrLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Xiaomi"
+      }
+    }, {
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q124813453"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Samsung Galaxy A35 5G"
+      },
+      "date" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2024-03-11T00:00:00Z"
+      },
+      "mfrLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Samsung Electronics"
+      }
+    }, {
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q127785388"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Samsung Galaxy Xcover 7"
+      },
+      "date" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2024-01-10T00:00:00Z"
+      },
+      "mfrLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Samsung Electronics"
+      }
+    }, {
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q122046850"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Huawei Mate 60"
+      },
+      "date" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2023-09-01T00:00:00Z"
+      },
+      "mfrLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Huawei"
+      }
+    }, {
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q122070914"
+      },
+      "pLabel" : {
+        "type" : "literal",
+        "value" : "Q122070914"
+      },
+      "date" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2023-08-30T00:00:00Z"
+      },
+      "mfrLabel" : {
+        "type" : "literal",
+        "value" : "Q5019402"
+      }
+    }, {
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q122070914"
+      },
+      "pLabel" : {
+        "type" : "literal",
+        "value" : "Q122070914"
+      },
+      "date" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2023-08-30T00:00:00Z"
+      },
+      "mfrLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Hi-P International Limited"
+      }
+    }, {
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q120298587"
+      },
+      "pLabel" : {
+        "type" : "literal",
+        "value" : "Q120298587"
+      },
+      "date" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2023-07-17T00:00:00Z"
+      },
+      "mfrLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Nothing Technology Ltd."
+      }
+    }, {
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q116556239"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Samsung Galaxy S23 Ultra"
+      },
+      "date" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2023-02-17T00:00:00Z"
+      },
+      "mfrLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Samsung Electronics"
+      }
+    }, {
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q116629964"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Samsung Galaxy S23+"
+      },
+      "date" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2023-02-17T00:00:00Z"
+      },
+      "mfrLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Samsung Electronics"
+      }
+    }, {
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q118586112"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Samsung Galaxy S23"
+      },
+      "date" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2023-02-17T00:00:00Z"
+      },
+      "mfrLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Samsung Electronics"
+      }
+    }, {
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q113486831"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Samsung Galaxy Z Fold 4"
+      },
+      "date" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2022-08-10T00:00:00Z"
+      },
+      "mfrLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Samsung Electronics"
+      }
+    }, {
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q113486834"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Samsung Galaxy Z Flip 4"
+      },
+      "date" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2022-08-10T00:00:00Z"
+      },
+      "mfrLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Samsung Electronics"
+      }
+    }, {
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q111369338"
+      },
+      "pLabel" : {
+        "type" : "literal",
+        "value" : "Q111369338"
+      },
+      "date" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2022-07-21T00:00:00Z"
+      },
+      "mfrLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Nothing Technology Ltd."
+      }
+    }, {
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q113327891"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "ROG Phone 6"
+      },
+      "date" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2022-07-13T00:00:00Z"
+      },
+      "mfrLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "ASUS"
+      }
+    }, {
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q111754633"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Samsung Galaxy S22 Ultra"
+      },
+      "date" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2022-02-25T00:00:00Z"
+      },
+      "mfrLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Samsung Electronics"
+      }
+    }, {
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q118593938"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Samsung Galaxy S22+"
+      },
+      "date" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2022-02-25T00:00:00Z"
+      },
+      "mfrLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Samsung Electronics"
+      }
+    }, {
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q118593984"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Samsung Galaxy S22"
+      },
+      "date" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2022-02-25T00:00:00Z"
+      },
+      "mfrLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Samsung Electronics"
+      }
+    }, {
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q110879371"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Redmi Note 11"
+      },
+      "date" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2022-02-01T00:00:00Z"
+      },
+      "mfrLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Xiaomi"
+      }
+    }, {
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q114579383"
+      },
+      "pLabel" : {
+        "type" : "literal",
+        "value" : "Q114579383"
+      },
+      "date" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2022-02-01T00:00:00Z"
+      },
+      "mfrLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Xiaomi"
+      }
+    }, {
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q106595011"
+      },
+      "pLabel" : {
+        "type" : "literal",
+        "value" : "Q106595011"
+      },
+      "date" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2021-10-08T00:00:00Z"
+      },
+      "mfrLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Sony Mobile Communications"
+      }
+    }, {
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q109851604"
+      },
+      "pLabel" : {
+        "type" : "literal",
+        "value" : "Q109851604"
+      },
+      "date" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2021-09-30T00:00:00Z"
+      },
+      "mfrLabel" : {
+        "type" : "literal",
+        "value" : "Q5019402"
+      }
+    }, {
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q109264762"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Xiaomi 11T"
+      },
+      "date" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2021-09-15T00:00:00Z"
+      },
+      "mfrLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Xiaomi"
+      }
+    }, {
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q108118280"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "iPhone 13"
+      },
+      "date" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2021-09-14T00:00:00Z"
+      },
+      "mfrLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Apple Inc."
+      }
+    }, {
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q106504943"
+      },
+      "pLabel" : {
+        "type" : "literal",
+        "value" : "Q106504943"
+      },
+      "date" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2021-08-25T00:00:00Z"
+      },
+      "mfrLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Sony Mobile Communications"
+      }
+    }, {
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q108073268"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Honor 50"
+      },
+      "date" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2021-06-16T00:00:00Z"
+      },
+      "mfrLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Honor"
+      }
+    }, {
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q109264735"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Oppo A54"
+      },
+      "date" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2021-03-26T00:00:00Z"
+      },
+      "mfrLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "oppo"
+      }
+    }, {
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q105763874"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Redmi Note 10"
+      },
+      "date" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2021-03-04T00:00:00Z"
+      },
+      "mfrLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Xiaomi"
+      }
+    }, {
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q109264770"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Meizu 18"
+      },
+      "date" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2021-03-03T00:00:00Z"
+      },
+      "mfrLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Meizu"
+      }
+    }, {
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q104859286"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Redmi K40"
+      },
+      "date" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2021-03-01T00:00:00Z"
+      },
+      "mfrLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Xiaomi"
+      }
+    }, {
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q109568361"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Nokia 1.4"
+      },
+      "date" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2021-02-03T00:00:00Z"
+      },
+      "mfrLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "HMD Global"
+      }
+    }, {
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q105176473"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Samsung Galaxy S21 Ultra"
+      },
+      "date" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2021-01-29T00:00:00Z"
+      },
+      "mfrLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Samsung Group"
+      }
+    }, {
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q105176473"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Samsung Galaxy S21 Ultra"
+      },
+      "date" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2021-01-29T00:00:00Z"
+      },
+      "mfrLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Samsung Electronics"
+      }
+    }, {
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q104531763"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Xiaomi Mi 11"
+      },
+      "date" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2020-12-28T00:00:00Z"
+      },
+      "mfrLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Xiaomi"
+      }
+    }, {
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q96608989"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "iPhone 12"
+      },
+      "date" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2020-10-23T00:00:00Z"
+      },
+      "mfrLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Apple Inc."
+      }
+    }, {
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q99440161"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "LG Wing"
+      },
+      "date" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2020-10-06T00:00:00Z"
+      },
+      "mfrLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "LG Electronics"
+      }
+    }, {
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q116941443"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Oppo A53 (2020)"
+      },
+      "date" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2020-08-25T00:00:00Z"
+      },
+      "mfrLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "oppo"
+      }
+    }, {
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q98279800"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Xiaomi Mi 10 Ultra"
+      },
+      "date" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2020-08-11T00:00:00Z"
+      },
+      "mfrLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Xiaomi"
+      }
+    }, {
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q84882182"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Samsung Galaxy Z Flip"
+      },
+      "date" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2020-08-07T00:00:00Z"
+      },
+      "mfrLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Samsung Electronics"
+      }
+    }, {
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q94988341"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Redmi K30 Pro"
+      },
+      "date" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2020-05-01T00:00:00Z"
+      },
+      "mfrLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Xiaomi"
+      }
+    }, {
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q78585853"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Samsung Galaxy S20"
+      },
+      "date" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2020-03-06T00:00:00Z"
+      },
+      "mfrLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Samsung Group"
+      }
+    }, {
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q78585853"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Samsung Galaxy S20"
+      },
+      "date" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2020-03-06T00:00:00Z"
+      },
+      "mfrLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Samsung Electronics"
+      }
+    }, {
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q97349752"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Samsung Galaxy M31"
+      },
+      "date" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2020-03-01T00:00:00Z"
+      },
+      "mfrLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Samsung Electronics"
+      }
+    }, {
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q84882182"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Samsung Galaxy Z Flip"
+      },
+      "date" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2020-02-14T00:00:00Z"
+      },
+      "mfrLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Samsung Electronics"
+      }
+    }, {
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q84458425"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Samsung Galaxy S20+"
+      },
+      "date" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2020-02-11T00:00:00Z"
+      },
+      "mfrLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Samsung Group"
+      }
+    }, {
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q98034074"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Samsung Galaxy A51 5G"
+      },
+      "date" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2020-01-01T00:00:00Z"
+      },
+      "mfrLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Samsung Electronics"
+      }
+    }, {
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q98148416"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Samsung Galaxy M21"
+      },
+      "date" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2020-01-01T00:00:00Z"
+      },
+      "mfrLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Samsung Electronics"
+      }
+    }, {
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q89522050"
+      },
+      "pLabel" : {
+        "type" : "literal",
+        "value" : "Q89522050"
+      },
+      "date" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2019-12-20T00:00:00Z"
+      },
+      "mfrLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Samsung Electronics"
+      }
+    }, {
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q67216142"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "iPhone 11 Pro"
+      },
+      "date" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2019-09-20T00:00:00Z"
+      },
+      "mfrLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Apple Inc."
+      }
+    }, {
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q67174340"
+      },
+      "pLabel" : {
+        "type" : "literal",
+        "value" : "Q67174340"
+      },
+      "date" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2019-09-03T00:00:00Z"
+      },
+      "mfrLabel" : {
+        "type" : "literal",
+        "value" : "Q5019402"
+      }
+    }, {
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q67876968"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Samsung Galaxy A90 5G"
+      },
+      "date" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2019-09-03T00:00:00Z"
+      },
+      "mfrLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Samsung Electronics"
+      }
+    }, {
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q68163697"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Redmi Note 8 Pro"
+      },
+      "date" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2019-08-29T00:00:00Z"
+      },
+      "mfrLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Xiaomi"
+      }
+    }, {
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q61913556"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Sony Xperia 1"
+      },
+      "date" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2019-07-12T00:00:00Z"
+      },
+      "mfrLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Sony Mobile Communications"
+      }
+    }, {
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q61913556"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Sony Xperia 1"
+      },
+      "date" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2019-06-14T00:00:00Z"
+      },
+      "mfrLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Sony Mobile Communications"
+      }
+    }, {
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q61913556"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Sony Xperia 1"
+      },
+      "date" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2019-06-06T00:00:00Z"
+      },
+      "mfrLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Sony Mobile Communications"
+      }
+    }, {
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q61913556"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Sony Xperia 1"
+      },
+      "date" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2019-06-05T00:00:00Z"
+      },
+      "mfrLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Sony Mobile Communications"
+      }
+    }, {
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q64361981"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Redmi K20"
+      },
+      "date" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2019-06-01T00:00:00Z"
+      },
+      "mfrLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Xiaomi"
+      }
+    }, {
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q64550917"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Redmi 7A"
+      },
+      "date" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2019-06-01T00:00:00Z"
+      },
+      "mfrLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Xiaomi"
+      }
+    }, {
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q65042989"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Huawei Honor 20"
+      },
+      "date" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2019-05-31T00:00:00Z"
+      },
+      "mfrLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Huawei"
+      }
+    }, {
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q61913556"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Sony Xperia 1"
+      },
+      "date" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2019-05-30T00:00:00Z"
+      },
+      "mfrLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Sony Mobile Communications"
+      }
+    }, {
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q65042989"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Huawei Honor 20"
+      },
+      "date" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2019-05-21T00:00:00Z"
+      },
+      "mfrLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Huawei"
+      }
+    }, {
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q63858911"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "OnePlus 7"
+      },
+      "date" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2019-05-16T00:00:00Z"
+      },
+      "mfrLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "OnePlus"
+      }
+    }, {
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q63859786"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Redmi K20"
+      },
+      "date" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2019-05-01T00:00:00Z"
+      },
+      "mfrLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Xiaomi"
+      }
+    }, {
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q63311254"
+      },
+      "pLabel" : {
+        "type" : "literal",
+        "value" : "Q63311254"
+      },
+      "date" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2019-04-23T00:00:00Z"
+      },
+      "mfrLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Meizu"
+      }
+    }, {
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q91110557"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Honor 8S"
+      },
+      "date" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2019-04-01T00:00:00Z"
+      },
+      "mfrLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Huawei"
+      }
+    }, {
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q64550884"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Redmi Y3"
+      },
+      "date" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2019-04-01T00:00:00Z"
+      },
+      "mfrLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Xiaomi"
+      }
+    }, {
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q66322741"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Black Shark 2"
+      },
+      "date" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2019-03-28T00:00:00Z"
+      },
+      "mfrLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Xiaomi"
+      }
+    }, {
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q62109613"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "vivo X27"
+      },
+      "date" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2019-03-19T00:00:00Z"
+      },
+      "mfrLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "vivo"
+      }
+    }, {
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q60021939"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Samsung Galaxy S10"
+      },
+      "date" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2019-03-08T00:00:00Z"
+      },
+      "mfrLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Samsung Electronics"
+      }
+    }, {
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q60776480"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Redmi Note 7 Pro"
+      },
+      "date" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2019-03-01T00:00:00Z"
+      },
+      "mfrLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Xiaomi"
+      }
+    }, {
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q63111068"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Redmi 7"
+      },
+      "date" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2019-03-01T00:00:00Z"
+      },
+      "mfrLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Xiaomi"
+      }
+    }, {
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q64819686"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Samsung Galaxy A50"
+      },
+      "date" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2019-03-01T00:00:00Z"
+      },
+      "mfrLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Samsung Electronics"
+      }
+    }, {
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q65062493"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Samsung Galaxy A10"
+      },
+      "date" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2019-03-01T00:00:00Z"
+      },
+      "mfrLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Samsung Electronics"
+      }
+    }, {
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q65241342"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Nokia 4.2"
+      },
+      "date" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2019-02-24T00:00:00Z"
+      },
+      "mfrLabel" : {
+        "type" : "literal",
+        "value" : "Q463094"
+      }
+    }, {
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q61721774"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Xiaomi Mi 9"
+      },
+      "date" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2019-02-20T00:00:00Z"
+      },
+      "mfrLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Xiaomi"
+      }
+    }, {
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q64550838"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Redmi Go"
+      },
+      "date" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2019-02-01T00:00:00Z"
+      },
+      "mfrLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Xiaomi"
+      }
+    }, {
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q106153383"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Redmi Note 8T"
+      },
+      "date" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2019-01-01T00:00:00Z"
+      },
+      "mfrLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Xiaomi"
+      }
+    }, {
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q59137975"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Samsung Galaxy A9 (2018)"
+      },
+      "date" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2019-01-01T00:00:00Z"
+      },
+      "mfrLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Samsung Group"
+      }
+    }, {
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q73171196"
+      },
+      "pLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Redmi Note 8"
+      },
+      "date" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2019-01-01T00:00:00Z"
+      },
+      "mfrLabel" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Xiaomi"
+      }
+    } ]
+  }
+}

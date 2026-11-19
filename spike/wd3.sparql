@@ -1,0 +1,5 @@
+SELECT (COUNT(DISTINCT ?p) AS ?n) WHERE {
+  ?p wdt:P31/wdt:P279* wd:Q22645 .
+  ?p wdt:P577 ?date .
+  FILTER(?date >= "2019-01-01T00:00:00Z"^^xsd:dateTime)
+}

@@ -24,6 +24,7 @@ class Phone(db.Model):
     dxo_camera = db.Column(db.Integer)
     dxo_display = db.Column(db.Integer)
     dxo_selfie = db.Column(db.Integer)
+    ifixit_checked_at = db.Column(db.DateTime)  # last time we asked iFixit (also when no score)
     admin_score = db.Column(db.Float)  # the admin's personal score
     ifixit_url = db.Column(db.String(300))
     dxo_url = db.Column(db.String(300))

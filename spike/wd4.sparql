@@ -1,0 +1,5 @@
+SELECT ?prop ?propLabel (COUNT(?p) AS ?n) WHERE {
+  ?p wdt:P31 wd:Q19723451 . ?p wdt:P577 ?d . FILTER(?d >= "2019-01-01T00:00:00Z"^^xsd:dateTime)
+  ?p ?wdt ?v . ?prop wikibase:directClaim ?wdt .
+  SERVICE wikibase:label { bd:serviceParam wikibase:language "en". }
+} GROUP BY ?prop ?propLabel ORDER BY DESC(?n) LIMIT 25

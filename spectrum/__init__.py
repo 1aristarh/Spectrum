@@ -31,6 +31,18 @@ def create_app(test_config=None):
 
     app.register_blueprint(main_bp)
 
+    @app.cli.command("update-data")
+    def update_data():
+        """Run the data update now (DXOMARK, Wikidata, iFixit)."""
+        from .updater import run_update
+
+        print(run_update())
+
+    if os.environ.get("SCHEDULER") == "1" and not app.config.get("TESTING"):
+        from . import scheduler
+
+        scheduler.start(app)
+
     @login_manager.user_loader
     def load_user(user_id):
         return db.session.get(models.User, int(user_id))
