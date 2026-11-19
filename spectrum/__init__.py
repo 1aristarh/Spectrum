@@ -13,7 +13,7 @@ def create_app(test_config=None):
     app.config.from_mapping(
         SECRET_KEY=os.environ.get("SECRET_KEY", "dev"),
         IP_HASH_SALT=os.environ.get("IP_HASH_SALT", "dev-salt"),
-        SQLALCHEMY_DATABASE_URI="sqlite:///" + os.path.join(app.instance_path, "spectrum.db"),
+        SQLALCHEMY_DATABASE_URI=os.environ.get("DATABASE_URL") or "sqlite:///" + os.path.join(app.instance_path, "spectrum.db"),
         MAX_CONTENT_LENGTH=8 * 1024 * 1024,
         PAGE_SIZE=24,
         UPLOAD_DIR=os.path.join(os.path.dirname(app.root_path), "uploads"),

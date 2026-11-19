@@ -1,0 +1,30 @@
+{% from "partials/macros.html" import phone_img %}
+{% macro group(label) %}<div class="pgrp">{{ label }}</div>{% endmacro %}
+{% if found %}
+{{ group(t('phones') if q else t('suggestions')) }}
+{% for p in found %}
+<a class="pit {{ 'on' if loop.first }}" href="{{ url_for('main.phone', slug=p.slug) }}" role="option">
+  <span class="th">{{ phone_img(p) }}</span>
+  <span class="tx"><b>{{ p.full_name }}</b><small>{{ p.release_year or '' }}{% if p.ifixit_score is not none %} · repair {{ p.ifixit_score|int }}/10{% endif %}</small></span><span class="go">↵</span>
+</a>
+{% endfor %}
+{% endif %}
+{% if people %}
+{{ group(t('people')) }}
+{% for u in people %}
+<a class="pit" href="/u/{{ u.username }}" role="option">
+  <span class="th" style="border-radius:50%;font-weight:700">{{ u.username[0]|upper }}</span>
+  <span class="tx"><b>{{ u.username }}</b></span><span class="go">↵</span>
+</a>
+{% endfor %}
+{% endif %}
+{% if pages %}
+{{ group(t('pages')) }}
+{% for ep, key in pages %}
+<a class="pit" href="{{ url_for(ep) }}" role="option"><span class="th" style="font-size:15px">→</span><span class="tx"><b>{{ t(key) }}</b></span><span class="go">↵</span></a>
+{% endfor %}
+{% endif %}
+{% if q and found %}
+<a class="pit" href="{{ url_for('main.phones', q=q) }}" role="option"><span class="th" style="font-size:15px">↳</span><span class="tx"><b>{{ t('see_all_results') }}</b><small>"{{ q }}"</small></span><span class="go">↵</span></a>
+{% endif %}
+{% if not (found or people or pages) %}<div class="pgrp">{{ t('no_results') }}</div>{% endif %}

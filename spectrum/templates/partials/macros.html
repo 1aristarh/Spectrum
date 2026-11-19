@@ -1,0 +1,20 @@
+{# shared pieces #}
+{% macro phone_img(p) -%}
+  {% if p.image_url %}<img src="{{ p.image_url }}" alt="{{ p.full_name }}" loading="lazy" style="height:92%;max-width:90%;object-fit:contain" referrerpolicy="no-referrer">
+  {% else %}<svg viewBox="0 0 100 200" aria-hidden="true"><rect x="8" y="4" width="84" height="192" rx="16" fill="var(--line)"/><rect x="18" y="14" width="30" height="30" rx="9" fill="var(--muted)" opacity=".45"/></svg>{% endif %}
+{%- endmacro %}
+
+{% macro card(p, i=0) -%}
+<a class="card pc" href="{{ url_for('main.phone', slug=p.slug) }}" style="animation-delay:{{ (i % 8) * 40 }}ms">
+  <div class="shot">{{ phone_img(p) }}</div>
+  <div class="meta">{{ p.brand }}{% if p.release_year %} · {{ p.release_year }}{% endif %}</div>
+  <div class="nm">{{ p.name }}</div>
+  {% if p.ifixit_score is not none or p.dxo_camera %}
+  <div class="pills">
+    {% if p.ifixit_score is not none %}<span class="pill" title="Repairability, iFixit">Repair {{ p.ifixit_score|int }}/10</span>{% endif %}
+    {% if p.dxo_camera %}<span class="pill" title="DXOMARK camera">Camera {{ p.dxo_camera }}</span>{% endif %}
+  </div>
+  {% endif %}
+  <button class="cmp" type="button" data-slug="{{ p.slug }}" aria-label="Compare {{ p.full_name }}" aria-pressed="false">+</button>
+</a>
+{%- endmacro %}

@@ -1,36 +1,62 @@
 <!doctype html>
-<html lang="en" x-data="{ dark: document.documentElement.classList.contains('dark') }"
-      x-init="$watch('dark', v => { localStorage.setItem('theme', v ? 'dark' : 'light'); document.documentElement.classList.toggle('dark', v) })">
+<html lang="{{ 'bg' if request.cookies.get('lang') == 'bg' else 'en' }}">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% block title %}Spectrum{% endblock %} · Spectrum</title>
-  <script>/* set theme before paint to avoid a flash */
-    (function(){var t=localStorage.getItem('theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')})();
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{% block title %}Spectrum{% endblock %}</title>
+  <script>/* theme before first paint, no flash */
+    try { var th = localStorage.getItem('theme'); if (th) document.documentElement.dataset.theme = th; } catch (e) {}
   </script>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>tailwind.config = { darkMode: 'class', theme: { extend: { fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] } } } }</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <script src="https://unpkg.com/htmx.org@2.0.4"></script>
-  <script defer src="https://unpkg.com/alpinejs@3.14.8/dist/cdn.min.js"></script>
   <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+  <script src="https://unpkg.com/htmx.org@2.0.4"></script>
+  <script defer src="{{ url_for('static', filename='js/app.js') }}"></script>
 </head>
-<body class="bg-neutral-50 text-neutral-900 dark:bg-neutral-950 dark:text-neutral-100 font-sans antialiased">
-  <header class="sticky top-0 z-30 backdrop-blur bg-white/70 dark:bg-neutral-950/70 border-b border-neutral-200 dark:border-neutral-800">
-    <div class="mx-auto max-w-6xl px-4 h-14 flex items-center gap-6">
-      <a href="{{ url_for('main.home') }}" class="font-semibold tracking-tight text-lg">Spectrum</a>
-      <nav class="flex gap-5 text-sm text-neutral-600 dark:text-neutral-400">
-        <a class="hover:text-neutral-900 dark:hover:text-white transition" href="{{ url_for('main.phones') }}">Phones</a>
-      </nav>
-      <button @click="dark = !dark" class="ml-auto rounded-full p-2 hover:bg-neutral-200 dark:hover:bg-neutral-800 transition" aria-label="Toggle theme">
-        <span x-show="!dark">🌙</span><span x-show="dark" x-cloak>☀️</span>
-      </button>
+<body>
+  <header class="top"><div class="wrap">
+    <a class="logo" href="{{ url_for('main.home') }}"><span class="mark"><i></i><i></i><i></i></span>Spectrum</a>
+    <nav class="links">
+      {% set ep = request.endpoint %}
+      <a href="{{ url_for('main.home') }}" class="{{ 'on' if ep == 'main.home' }}">{{ t('home') }}</a>
+      <a href="{{ url_for('main.phones') }}" class="{{ 'on' if ep in ('main.phones', 'main.phone') }}">{{ t('phones') }}</a>
+      <a href="{{ url_for('main.compare') }}" class="{{ 'on' if ep == 'main.compare' }}">{{ t('compare') }}</a>
+      <a href="{{ url_for('main.sources') }}" class="{{ 'on' if ep == 'main.sources' }}">{{ t('sources') }}</a>
+      <a href="{{ url_for('main.donate') }}" class="{{ 'on' if ep == 'main.donate' }}">{{ t('donate') }}</a>
+      {% block nav_extra %}{% endblock %}
+    </nav>
+    <span class="sp"></span>
+    <button class="ibtn sbtn" type="button" data-search aria-label="{{ t('search') }}"><span class="stxt">{{ t('search') }}</span><kbd data-kbd>Ctrl K</kbd></button>
+    <a class="ibtn" href="{{ url_for('main.set_lang', code='bg' if request.cookies.get('lang') != 'bg' else 'en') }}" aria-label="Language">{{ 'BG' if request.cookies.get('lang') != 'bg' else 'EN' }}</a>
+    <button class="ibtn" type="button" data-theme-toggle aria-label="{{ t('theme') }}">{{ t('theme') }}</button>
+    {% block account %}{% endblock %}
+  </div></header>
+
+  <main class="wrap">{% block content %}{% endblock %}</main>
+  <footer class="wrap" style="border-top:1px solid var(--line);padding-block:26px 90px;color:var(--muted);font-size:13px">{{ t('footer') }}</footer>
+
+  <nav class="mnav">
+    <a href="{{ url_for('main.home') }}" class="{{ 'on' if ep == 'main.home' }}">{{ t('home') }}</a>
+    <a href="{{ url_for('main.phones') }}" class="{{ 'on' if ep in ('main.phones', 'main.phone') }}">{{ t('phones') }}</a>
+    <a href="{{ url_for('main.compare') }}" class="{{ 'on' if ep == 'main.compare' }}">{{ t('compare') }}</a>
+    <a href="{{ url_for('main.sources') }}" class="{{ 'on' if ep == 'main.sources' }}">{{ t('sources') }}</a>
+    <a href="{{ url_for('main.donate') }}" class="{{ 'on' if ep == 'main.donate' }}">{{ t('donate') }}</a>
+  </nav>
+
+  <div class="tray card" id="tray" data-compare-url="{{ url_for('main.compare') }}"></div>
+  <div id="modal"></div>
+  <template id="tray-tpl"><span><b data-n>0</b> {{ t('to_compare') }}</span><a class="btn sm" data-go href="#">{{ t('compare') }}</a><button class="btn sm ghost" type="button" data-clear>{{ t('clear') }}</button></template>
+  <template id="palette-tpl">
+    <div class="scrim top" data-close>
+      <div class="card pal" role="dialog" aria-modal="true" aria-label="{{ t('search') }}">
+        <div class="palin"><span aria-hidden="true">⌕</span>
+          <input id="sq" name="q" placeholder="{{ t('search_ph') }}…" autocomplete="off" role="combobox" aria-controls="sres"
+                 hx-get="{{ url_for('main.search') }}" hx-trigger="input changed delay:120ms, load" hx-target="#sres"><kbd>Esc</kbd></div>
+        <div class="pres" id="sres" role="listbox"></div>
+        <div class="palft"><span><kbd>↑</kbd> <kbd>↓</kbd></span><span><kbd>↵</kbd></span><span><kbd>Esc</kbd></span></div>
+      </div>
     </div>
-  </header>
-  <main class="mx-auto max-w-6xl px-4 py-8">{% block content %}{% endblock %}</main>
-  <footer class="mx-auto max-w-6xl px-4 py-10 text-sm text-neutral-500">
-    Spectrum · data from iFixit, DXOMARK and Wikidata · no ads
-  </footer>
+  </template>
 </body>
 </html>

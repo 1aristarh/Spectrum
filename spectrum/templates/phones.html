@@ -1,21 +1,31 @@
 {% extends "base.html" %}
-{% block title %}Phones{% endblock %}
+{% block title %}{{ t('phones') }} · Spectrum{% endblock %}
 {% block content %}
-<form class="flex flex-wrap gap-3 mb-6" hx-get="{{ url_for('main.phones') }}" hx-target="#grid" hx-select="#grid" hx-swap="outerHTML"
-      hx-trigger="input changed delay:300ms from:find input, change from:find select" hx-push-url="true">
-  <input name="q" value="{{ request.args.get('q','') }}" placeholder="Search phones…" autocomplete="off"
-         class="flex-1 min-w-[12rem] rounded-xl border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-900 px-4 py-2.5 outline-none focus:ring-2 ring-sky-500">
-  <select name="brand" class="rounded-xl border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-900 px-3 py-2.5">
-    <option value="">All brands</option>
-    {% for b in brands %}<option value="{{ b }}" {{ 'selected' if request.args.get('brand') == b }}>{{ b }}</option>{% endfor %}
-  </select>
-  <select name="sort" class="rounded-xl border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-900 px-3 py-2.5">
-    {% for v, l in [('newest','Newest'),('name','Name'),('repair','Repairability'),('camera','Camera')] %}
-    <option value="{{ v }}" {{ 'selected' if request.args.get('sort') == v }}>{{ l }}</option>{% endfor %}
-  </select>
-</form>
-<div id="grid" class="grid gap-4 grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
-  {% include "partials/cards.html" %}
-  {% if not phones %}<p class="col-span-full text-neutral-500">No phones found.</p>{% endif %}
+<div class="view">
+  <h1 style="font-size:34px;margin-bottom:18px">{{ t('phones') }}</h1>
+  <form id="filters" class="bar" action="{{ url_for('main.phones') }}" method="get"
+        hx-get="{{ url_for('main.phones') }}" hx-target="#grid" hx-select="#grid" hx-select-oob="#chips" hx-swap="outerHTML" hx-push-url="true"
+        hx-trigger="input changed delay:250ms from:find input, change from:find select">
+    <input class="field grow" name="q" value="{{ term }}" placeholder="{{ t('search_phones') }}…" autocomplete="off" aria-label="{{ t('search_phones') }}">
+    <input type="hidden" name="brand" value="{{ brand }}">
+    <select class="field" name="sort" aria-label="Sort">
+      {% for v in ['newest', 'repair', 'camera', 'name'] %}<option value="{{ v }}" {{ 'selected' if sort == v }}>{{ t(v) }}</option>{% endfor %}
+    </select>
+    <noscript><button class="btn" type="submit">OK</button></noscript>
+  </form>
+  <div class="chips" id="chips">
+    <a class="chip {{ 'on' if not brand }}" href="{{ url_for('main.phones', q=term or None, sort=sort) }}"
+       hx-get="{{ url_for('main.phones', q=term or None, sort=sort) }}" hx-target="#grid" hx-select="#grid" hx-select-oob="#chips" hx-swap="outerHTML" hx-push-url="true"
+       data-brand="" style="text-decoration:none">{{ t('all_brands') }}</a>
+    {% for b in brands %}
+    <a class="chip {{ 'on' if brand == b }}" href="{{ url_for('main.phones', q=term or None, sort=sort, brand=b) }}"
+       hx-get="{{ url_for('main.phones', q=term or None, sort=sort, brand=b) }}" hx-target="#grid" hx-select="#grid" hx-select-oob="#chips" hx-swap="outerHTML" hx-push-url="true"
+       data-brand="{{ b }}" style="text-decoration:none">{{ b }}</a>
+    {% endfor %}
+  </div>
+  <div class="grid" id="grid">
+    {% include "partials/cards.html" %}
+    {% if not phones %}<p class="sentinel">{{ t('no_match') }}</p>{% endif %}
+  </div>
 </div>
 {% endblock %}

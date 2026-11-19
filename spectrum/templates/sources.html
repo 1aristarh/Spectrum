@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}{{ t('sources') }} · Spectrum{% endblock %}
+{% block content %}
+<div class="view" style="max-width:720px">
+  <h1 style="font-size:34px;margin-bottom:8px">{{ t('sources') }}</h1>
+  <p style="color:var(--muted)">{{ t('sources_intro') }}</p>
+  <div class="card" style="margin-top:18px">
+    {% for name, what, host in [
+      ('GSMArena', 'Full specifications', 'gsmarena.com'),
+      ('DXOMARK', 'Camera, display and selfie scores', 'dxomark.com'),
+      ('iFixit', 'Repairability score (1 to 10)', 'ifixit.com'),
+      ('Wikidata', 'Extra basics such as size and weight', 'wikidata.org'),
+      ('PhoneArena', '360° views (link only)', 'phonearena.com')] %}
+    <div class="row" style="justify-content:space-between;padding:14px 18px;{{ 'border-top:1px solid var(--line)' if not loop.first }}">
+      <div><b>{{ name }}</b><div style="color:var(--muted);font-size:14px">{{ what }}</div></div>
+      <a class="link" href="https://{{ host }}" target="_blank" rel="noopener">{{ host }} ↗</a>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

@@ -91,7 +91,7 @@ page, data updates itself daily.
 - [x] DXOMARK + Wikidata + iFixit importers, daily updater with retries, APScheduler (`SCHEDULER=1`), `flask update-data`
 - [x] Backend rules with tests: IP-hash bans, text/image moderation, review rules, admin actions (ban/warn/flag/log)
 - [x] GSMArena importer (listings -> phone pages), NudeNet image checker on Python 3.14
-- [ ] **Frontend mockup (clickable HTML) <- next, approval needed before building any UI**
+- [x] Frontend mockup (clickable HTML) **approved by the author**; real UI is ported from it (same CSS tokens/layout)
 - [ ] Auth, profiles, favorites
 - [ ] Reviews, images, NSFW check
 - [ ] Admin panel

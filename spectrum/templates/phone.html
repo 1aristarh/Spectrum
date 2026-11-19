@@ -1,43 +1,57 @@
 {% extends "base.html" %}
-{% block title %}{{ p.full_name }}{% endblock %}
+{% from "partials/macros.html" import phone_img %}
+{% block title %}{{ p.full_name }} · Spectrum{% endblock %}
 {% block content %}
-<a href="{{ url_for('main.phones') }}" class="text-sm text-neutral-500 hover:underline">← All phones</a>
-<div class="mt-4 grid gap-8 md:grid-cols-[18rem_1fr] fade-up">
-  <div class="rounded-2xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 p-6 grid place-items-center aspect-[4/5] text-6xl">
-    {% if p.image_url %}<img src="{{ p.image_url }}" alt="{{ p.full_name }}" class="h-full object-contain">{% else %}📱{% endif %}
-  </div>
-  <div>
-    <div class="text-sm text-neutral-500">{{ p.brand }}{% if p.release_year %} · {{ p.release_year }}{% endif %}</div>
-    <h1 class="text-3xl font-semibold tracking-tight">{{ p.name }}</h1>
-
-    {# a score is shown only when we have it: no placeholder tiles #}
-    {% set repair = (p.ifixit_score|int ~ '/10') if p.ifixit_score is not none else none %}
-    {% set tiles = [('Repairability', repair), ('Camera', p.dxo_camera), ('Display', p.dxo_display), ('Selfie', p.dxo_selfie), ('Our score', p.admin_score)] | selectattr(1, 'ne', none) | list %}
-    {% if tiles %}
-    <div class="mt-5 grid grid-cols-2 sm:grid-cols-4 gap-3">
-      {% for label, val in tiles %}
-      <div class="rounded-2xl border border-neutral-200 dark:border-neutral-800 p-4">
-        <div class="text-xs text-neutral-500">{{ label }}</div>
-        <div class="text-2xl font-semibold">{{ val }}</div>
+<div class="view">
+  <a class="back" href="{{ url_for('main.phones') }}" style="text-decoration:none;display:inline-block">← {{ t('back') }}</a>
+  <div class="detail">
+    <div class="card stage">
+      <div class="shot">{{ phone_img(p) }}</div>
+      <div class="row" style="margin-top:14px">
+        <a class="btn sm ghost" href="{{ pa_url }}" target="_blank" rel="noopener" style="flex:1;text-align:center;text-decoration:none">{{ t('view360') }} ↗</a>
+        <button class="btn sm ghost cmp-inline" type="button" data-slug="{{ p.slug }}" data-label="{{ t('compare') }}" style="flex:0 0 auto;position:static;width:auto;height:auto;border-radius:9px;padding:6px 11px">+ {{ t('compare') }}</button>
       </div>
-      {% endfor %}
     </div>
-    {% endif %}
 
-    {% if p.phonearena_url %}
-    <a href="{{ p.phonearena_url }}" target="_blank" rel="noopener" class="mt-4 inline-block text-sm text-sky-600 hover:underline">360° view on PhoneArena ↗</a>
-    {% endif %}
+    <div style="min-width:0">
+      <div class="eyebrow">{{ p.brand }}{% if p.release_year %} · {{ p.release_year }}{% endif %}</div>
+      <h1 style="font-size:36px;margin-top:4px">{{ p.name }}</h1>
 
-    {% for group, fields in (p.specs or {}).items() %}
-    <section class="mt-8">
-      <h2 class="font-semibold mb-2">{{ group }}</h2>
-      <dl class="rounded-2xl border border-neutral-200 dark:border-neutral-800 divide-y divide-neutral-200 dark:divide-neutral-800">
-        {% for k, v in fields.items() %}
-        <div class="flex justify-between gap-4 px-4 py-2.5 text-sm"><dt class="text-neutral-500">{{ k }}</dt><dd class="text-right">{{ v }}</dd></div>
+      {# a score is shown only when we have it: no placeholder tiles #}
+      {% set repair = (p.ifixit_score|int ~ '/10') if p.ifixit_score is not none else none %}
+      {% set tiles = [(t('repair'), repair), (t('camera'), p.dxo_camera), (t('display'), p.dxo_display), (t('selfie'), p.dxo_selfie), (t('our_score'), p.admin_score)] | selectattr(1, 'ne', none) | list %}
+      {% if tiles %}
+      <div class="tiles">
+        {% for label, val in tiles %}<div class="card tile"><div class="k">{{ label }}</div><div class="v">{{ val }}</div></div>{% endfor %}
+      </div>
+      {% endif %}
+
+      <div class="tabs">
+        {% for key, label in [('specs', t('specs')), ('reviews', t('reviews')), ('sources', t('sources'))] %}
+        <a href="{{ url_for('main.phone', slug=p.slug, tab=key) }}" class="{{ 'on' if tab == key }}"
+           style="text-decoration:none;padding:10px 14px;font-weight:600;border-bottom:2px solid {{ 'var(--accent)' if tab == key else 'transparent' }};color:{{ 'var(--fg)' if tab == key else 'var(--muted)' }};white-space:nowrap">{{ label }}</a>
         {% endfor %}
-      </dl>
-    </section>
-    {% endfor %}
+      </div>
+
+      {% if tab == 'specs' %}
+        {% for group, fields in (p.specs or {}).items() if fields %}
+        <dl class="card spec">
+          <h3>{{ group }}</h3>
+          {% for k, v in fields.items() %}<div><dt>{{ k }}</dt><dd>{{ v }}</dd></div>{% endfor %}
+        </dl>
+        {% else %}<p style="color:var(--muted)">No specifications yet.</p>{% endfor %}
+      {% elif tab == 'reviews' %}
+        {% include "partials/reviews.html" ignore missing %}
+      {% else %}
+        <div class="card" style="padding:18px;font-size:14px;display:grid;gap:10px">
+          {% if p.gsmarena_url %}<div>Specifications: <a class="link" href="{{ p.gsmarena_url }}" target="_blank" rel="noopener">GSMArena ↗</a></div>{% endif %}
+          {% if p.dxo_url %}<div>Camera and display scores: <a class="link" href="{{ p.dxo_url }}" target="_blank" rel="noopener">DXOMARK ↗</a></div>{% endif %}
+          {% if p.ifixit_url %}<div>Repairability: <a class="link" href="{{ p.ifixit_url }}" target="_blank" rel="noopener">iFixit ↗</a></div>{% endif %}
+          {% if p.wikidata_id %}<div>Extra data: <a class="link" href="https://www.wikidata.org/wiki/{{ p.wikidata_id }}" target="_blank" rel="noopener">Wikidata ↗</a></div>{% endif %}
+          <div>360° view: <a class="link" href="{{ pa_url }}" target="_blank" rel="noopener">PhoneArena ↗</a></div>
+        </div>
+      {% endif %}
+    </div>
   </div>
 </div>
 {% endblock %}

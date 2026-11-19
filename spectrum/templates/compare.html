@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}{{ t('compare') }} · Spectrum{% endblock %}
+{% block content %}
+<div class="view">
+  <h1 style="font-size:34px;margin-bottom:14px">{{ t('compare') }}</h1>
+  {% if ps|length < 2 %}
+  <div class="card" style="padding:26px;color:var(--muted)">{{ t('pick_two') }}
+    <div style="margin-top:14px"><a class="btn" href="{{ url_for('main.phones') }}" style="text-decoration:none;display:inline-block">{{ t('phones') }}</a></div>
+  </div>
+  {% else %}
+  <div class="card tblwrap">
+    <table class="tbl">
+      <tr><th></th>{% for p in ps %}<th style="text-transform:none;font-size:15px;color:var(--fg)"><a href="{{ url_for('main.phone', slug=p.slug) }}" style="text-decoration:none">{{ p.full_name }}</a></th>{% endfor %}</tr>
+      {% for label, vals in rows %}
+      <tr><td style="color:var(--muted)">{{ label }}</td>{% for v in vals %}<td>{{ v if v is not none else '–' }}</td>{% endfor %}</tr>
+      {% endfor %}
+    </table>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

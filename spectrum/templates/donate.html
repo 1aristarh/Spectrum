@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}{{ t('donate') }} · Spectrum{% endblock %}
+{% block content %}
+<div class="view" style="max-width:640px">
+  <div class="eyebrow">No ads, ever</div>
+  <h1 style="font-size:40px;margin:6px 0 12px">{{ t('support') }}</h1>
+  <p style="color:var(--muted);font-size:17px">{{ t('support_p') }}</p>
+  <div class="card" style="padding:26px;margin-top:22px;display:flex;gap:26px;align-items:center;flex-wrap:wrap">
+    {% if has_qr %}
+    <img src="{{ url_for('static', filename='img/revolut-qr.png') }}" alt="Revolut QR code" width="200" height="200" style="border-radius:14px;background:#fff;padding:10px">
+    {% else %}
+    <div style="width:200px;height:200px;border-radius:14px;border:1.5px dashed var(--line);display:grid;place-items:center;color:var(--muted);font-size:13px;text-align:center;padding:12px">QR code goes here<br>(static/img/revolut-qr.png)</div>
+    {% endif %}
+    <div style="min-width:200px;flex:1">
+      <h3 style="margin-bottom:6px">{{ t('scan') }}</h3>
+      {% if tag %}<p style="color:var(--muted);margin:0;font-size:14px">Revolut: <b>{{ tag }}</b></p>{% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}
