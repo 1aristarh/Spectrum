@@ -1,0 +1,82 @@
+{% macro rate(name, label, value, idp='') %}
+<div class="starpick"><span>{{ label }}</span>
+  <span class="rate" role="radiogroup" aria-label="{{ label }}">
+    {% for n in [5, 4, 3, 2, 1] %}<input type="radio" id="{{ idp }}{{ name }}-{{ n }}" name="{{ name }}" value="{{ n }}" {{ 'checked' if value|string == n|string }}><label for="{{ idp }}{{ name }}-{{ n }}" title="{{ n }}">★</label>{% endfor %}
+  </span>
+</div>
+{% endmacro %}
+
+{% macro avg(r) -%}
+  {%- set vals = [r.r_camera, r.r_battery, r.r_display, r.r_performance, r.r_value] | select('ne', none) | list -%}
+  {{- ((vals | sum) / (vals | length)) | round | int if vals else 0 -}}
+{%- endmacro %}
+
+<div class="row" style="justify-content:space-between;margin-bottom:14px">
+  <span class="pill">{{ reviews|length }} {{ t('reviews')|lower }}</span>
+</div>
+
+{% if form_error %}<div class="msg err" role="alert" style="margin-bottom:12px">{{ form_error }}</div>{% endif %}
+
+{% if not current_user.is_authenticated %}
+  <div class="card" style="padding:18px;margin-bottom:14px;color:var(--muted)"><a class="link" href="{{ url_for('accounts.signin', next=request.path ~ '?tab=reviews') }}">{{ t('signin') }}</a> to write a review.</div>
+{% elif not current_user.email_verified %}
+  <div class="card" style="padding:18px;margin-bottom:14px;color:var(--muted)">Confirm your email to write reviews.</div>
+{% elif not my_review %}
+  <form class="card" style="padding:18px;margin-bottom:16px" method="post" action="{{ url_for('community.create', slug=p.slug) }}" enctype="multipart/form-data">
+    {{ csrf_input() }}
+    <h3 style="margin-bottom:6px">{{ t('write_review') }}</h3>
+    {% for c in categories %}{{ rate('r_' ~ c, c|capitalize, draft.get(c)) }}{% endfor %}
+    <label class="l" for="rbody">Your review</label>
+    <textarea class="field" style="width:100%" id="rbody" name="body" rows="4" minlength="10" maxlength="4000" required placeholder="What did you like or dislike?">{{ draft.get('body', '') }}</textarea>
+    <label class="l" for="rimg">Photos (up to 3, 2 MB each)</label>
+    <input class="field" style="width:100%" id="rimg" type="file" name="images" accept="image/jpeg,image/png,image/webp" multiple>
+    <div style="font-size:12px;color:var(--muted);margin-top:6px">Photos are checked automatically. No links in reviews.</div>
+    <button class="btn" type="submit" style="margin-top:14px">Post review</button>
+  </form>
+{% endif %}
+
+{% for r in reviews %}
+<article class="card rev" id="review-{{ r.id }}">
+  <header>
+    <a href="{{ url_for('accounts.user_page', username=r.user.username) }}" class="av" style="background:var(--accent);text-decoration:none">{{ r.user.username[0]|upper }}</a>
+    <div><a href="{{ url_for('accounts.user_page', username=r.user.username) }}" style="text-decoration:none"><b>{{ r.user.username }}</b></a>
+      <div class="stars" aria-label="{{ avg(r) }} of 5">{{ '★' * (avg(r)|int) }}{{ '☆' * (5 - (avg(r)|int)) }}</div></div>
+  </header>
+  <div class="cats">
+    {% for c, v in [('Camera', r.r_camera), ('Battery', r.r_battery), ('Display', r.r_display), ('Performance', r.r_performance), ('Value', r.r_value)] if v %}<span class="pill">{{ c }} {{ v }}</span>{% endfor %}
+  </div>
+  <p style="margin:0;white-space:pre-line">{{ r.body }}</p>
+  {% if r.images %}<div class="imgs">{% for im in r.images %}<a href="{{ url_for('community.upload', filename=im.filename) }}" target="_blank" rel="noopener"><img src="{{ url_for('community.upload', filename=im.filename) }}" alt="Photo from {{ r.user.username }}" loading="lazy" style="width:76px;height:76px;object-fit:cover;border-radius:10px"></a>{% endfor %}</div>{% endif %}
+  {% for rp in r.replies %}<div class="reply"><a href="{{ url_for('accounts.user_page', username=rp.user.username) }}" style="text-decoration:none"><b>{{ rp.user.username }}</b></a> {{ rp.body }}</div>{% endfor %}
+
+  <div class="acts">
+    {% if current_user.is_authenticated and current_user.id != r.user_id %}
+    <form method="post" action="{{ url_for('community.like', review_id=r.id) }}" style="display:inline">{{ csrf_input() }}<button class="{{ 'on' if r.id in liked }}" type="submit">▲ {{ r.likes|length }}</button></form>
+    {% else %}<span>▲ {{ r.likes|length }}</span>{% endif %}
+    {% if current_user.is_authenticated and current_user.email_verified %}
+    <details style="display:inline"><summary style="cursor:pointer;list-style:none">Reply</summary>
+      <form method="post" action="{{ url_for('community.reply', review_id=r.id) }}" class="row" style="margin-top:8px">{{ csrf_input() }}
+        <input class="field grow" name="body" maxlength="1000" required aria-label="Reply"><button class="btn sm" type="submit">Send</button></form></details>
+    {% endif %}
+    {% if current_user.is_authenticated and current_user.id != r.user_id %}
+    <details style="display:inline"><summary style="cursor:pointer;list-style:none">Report</summary>
+      <form method="post" action="{{ url_for('community.report', review_id=r.id) }}" style="margin-top:8px;display:grid;gap:6px">{{ csrf_input() }}
+        <div style="font-size:12px">Disagreeing or a harsh opinion is not a reason to report.</div>
+        {% for reason in report_reasons %}<label><input type="radio" name="reason" value="{{ reason }}" required> {{ reason|capitalize }}</label>{% endfor %}
+        <button class="btn sm ghost" type="submit">Send report</button></form></details>
+    {% endif %}
+    {% if current_user.is_authenticated and current_user.id == r.user_id %}
+    <details style="display:inline"><summary style="cursor:pointer;list-style:none">Edit</summary>
+      <form method="post" action="{{ url_for('community.edit', review_id=r.id) }}" style="margin-top:8px">{{ csrf_input() }}
+        {% for c in categories %}{{ rate('r_' ~ c, c|capitalize, r|attr('r_' ~ c), 'e' ~ r.id ~ '-') }}{% endfor %}
+        <textarea class="field" style="width:100%" name="body" rows="3" required>{{ r.body }}</textarea>
+        <button class="btn sm" type="submit" style="margin-top:8px">Save</button></form></details>
+    {% endif %}
+    {% if current_user.is_authenticated and (current_user.id == r.user_id or current_user.is_admin) %}
+    <form method="post" action="{{ url_for('community.delete', review_id=r.id) }}" style="display:inline">{{ csrf_input() }}<button type="submit">Delete</button></form>
+    {% endif %}
+  </div>
+</article>
+{% else %}
+<p style="color:var(--muted)">No reviews yet. Be the first.</p>
+{% endfor %}

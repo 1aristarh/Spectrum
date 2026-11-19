@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Confirm email · Spectrum{% endblock %}
+{% block content %}
+<div class="view" style="max-width:440px;margin:30px auto">
+  <div class="card" style="padding:28px">
+    <h1 style="font-size:24px">Check your email</h1>
+    <p style="color:var(--muted);margin:4px 0 18px;font-size:14px">We sent a 6-digit code to <b>{{ email }}</b>. It expires in 15 minutes.</p>
+    {% if error %}<div class="msg err" role="alert">{{ error }}</div>{% endif %}
+    <form method="post">
+      {{ csrf_input() }}
+      <label class="l" for="code" style="margin-top:0">Code</label>
+      <input class="field" style="width:100%;letter-spacing:.3em;font-size:20px" id="code" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required autofocus>
+      <button class="btn" type="submit" style="width:100%;margin-top:16px">Confirm</button>
+    </form>
+    <form method="post" style="margin-top:12px;text-align:center">{{ csrf_input() }}<input type="hidden" name="resend" value="1"><button class="link" type="submit">Send a new code</button></form>
+  </div>
+</div>
+{% endblock %}

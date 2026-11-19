@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Forgot password · Spectrum{% endblock %}
+{% block content %}
+<div class="view" style="max-width:440px;margin:30px auto">
+  <div class="card" style="padding:28px">
+    <h1 style="font-size:24px">Reset your password</h1>
+    {% if sent %}
+      <p style="color:var(--muted);font-size:14px">If an account exists for that email, we sent a 6-digit code.</p>
+      <a class="btn" href="{{ url_for('accounts.reset') }}" style="display:block;text-align:center;text-decoration:none;margin-top:14px">Enter the code</a>
+    {% else %}
+    <form method="post">
+      {{ csrf_input() }}
+      <label class="l" for="email">Email</label>
+      <input class="field" style="width:100%" id="email" name="email" type="email" autocomplete="email" required autofocus>
+      <button class="btn" type="submit" style="width:100%;margin-top:16px">Send code</button>
+    </form>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

@@ -4,10 +4,12 @@ from urllib.parse import quote
 from flask import (Blueprint, abort, current_app, make_response, redirect, render_template, request,
                    url_for)
 
+from flask_login import current_user
+
 from .. import strikes
 from ..extensions import db
 from ..i18n import LANGS, t
-from ..models import Phone, Post
+from ..models import Favorite, Phone, Post, Review, ReviewLike
 
 bp = Blueprint("main", __name__)
 
@@ -37,7 +39,13 @@ def _query_phones():
 
 @bp.app_context_processor
 def inject():
-    return {"t": t}
+    from flask_wtf.csrf import generate_csrf
+    from markupsafe import Markup
+
+    def csrf_input():
+        return Markup('<input type="hidden" name="csrf_token" value="%s">' % generate_csrf())
+
+    return {"t": t, "csrf_input": csrf_input}
 
 
 @bp.get("/")
@@ -67,15 +75,30 @@ def phones():
                            term=request.args.get("q", ""))
 
 
+def phone_context(p, tab):
+    """Everything the phone page needs; also used to re-render it when a review is rejected."""
+    pa = p.phonearena_url or "https://www.phonearena.com/search?term=" + quote(p.full_name)
+    ctx = {"p": p, "tab": tab, "pa_url": pa, "reviews": [], "my_review": None, "is_fav": False, "liked": set(),
+           "report_reasons": strikes.REPORT_REASONS, "categories": ("camera", "battery", "display", "performance", "value"),
+           "form_error": None, "draft": {}}
+    if tab == "reviews":
+        ctx["reviews"] = db.session.scalars(
+            db.select(Review).where(Review.phone_id == p.id).order_by(Review.created_at.desc())).all()
+    if current_user.is_authenticated:
+        ctx["is_fav"] = db.session.scalar(
+            db.select(Favorite.id).where(Favorite.user_id == current_user.id, Favorite.phone_id == p.id)) is not None
+        ctx["my_review"] = next((r for r in ctx["reviews"] if r.user_id == current_user.id), None)
+        ctx["liked"] = set(db.session.scalars(db.select(ReviewLike.review_id).where(ReviewLike.user_id == current_user.id)))
+    return ctx
+
+
 @bp.get("/phones/<slug>")
 def phone(slug):
     p = db.session.scalar(db.select(Phone).where(Phone.slug == slug))
     if p is None:
         abort(404)
     tab = request.args.get("tab", "specs")
-    tab = tab if tab in ("specs", "reviews", "sources") else "specs"
-    pa = p.phonearena_url or "https://www.phonearena.com/search?term=" + quote(p.full_name)
-    return render_template("phone.html", p=p, tab=tab, pa_url=pa)
+    return render_template("phone.html", **phone_context(p, tab if tab in ("specs", "reviews", "sources") else "specs"))
 
 
 @bp.get("/compare")

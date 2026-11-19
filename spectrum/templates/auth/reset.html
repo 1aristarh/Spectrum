@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}New password · Spectrum{% endblock %}
+{% block content %}
+<div class="view" style="max-width:440px;margin:30px auto">
+  <div class="card" style="padding:28px">
+    <h1 style="font-size:24px">Choose a new password</h1>
+    {% if error %}<div class="msg err" role="alert">{{ error }}</div>{% endif %}
+    <form method="post">
+      {{ csrf_input() }}
+      <label class="l" for="code">Code from your email</label>
+      <input class="field" style="width:100%;letter-spacing:.3em" id="code" name="code" inputmode="numeric" maxlength="6" required autofocus>
+      <label class="l" for="password">New password (8+ characters)</label>
+      <input class="field" style="width:100%" id="password" name="password" type="password" autocomplete="new-password" minlength="8" required>
+      <button class="btn" type="submit" style="width:100%;margin-top:16px">Change password</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

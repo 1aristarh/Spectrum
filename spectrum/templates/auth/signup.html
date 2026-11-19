@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}{{ t('signup') }} · Spectrum{% endblock %}
+{% block content %}
+<div class="view" style="max-width:440px;margin:30px auto">
+  <div class="card" style="padding:28px">
+    <h1 style="font-size:24px">{{ t('signup') }}</h1>
+    <p style="color:var(--muted);margin:4px 0 18px;font-size:14px">Reviews, favorites and photos need an account.</p>
+    {% if google_enabled %}
+    <a class="btn ghost" href="{{ url_for('accounts.google_start') }}" style="display:block;text-align:center;text-decoration:none">Continue with Google</a>
+    <div style="text-align:center;color:var(--muted);font-size:12px;margin:12px 0">or with email</div>
+    {% endif %}
+    {% for e in errors %}<div class="msg err" role="alert">{{ e }}</div>{% endfor %}
+    <form method="post" novalidate>
+      {{ csrf_input() }}
+      <label class="l" for="username">Username</label>
+      <input class="field" style="width:100%" id="username" name="username" value="{{ form.username }}" autocomplete="username" required>
+      <label class="l" for="email">Email</label>
+      <input class="field" style="width:100%" id="email" name="email" type="email" value="{{ form.email }}" autocomplete="email" required>
+      <label class="l" for="password">Password (8+ characters)</label>
+      <input class="field" style="width:100%" id="password" name="password" type="password" autocomplete="new-password" minlength="8" required>
+      {% if captcha_sitekey %}<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script><div class="cf-turnstile" data-sitekey="{{ captcha_sitekey }}" style="margin-top:14px"></div>{% endif %}
+      <button class="btn" type="submit" style="width:100%;margin-top:16px">{{ t('signup') }}</button>
+    </form>
+    <p style="text-align:center;font-size:13px;color:var(--muted);margin:14px 0 0">Have an account? <a class="link" href="{{ url_for('accounts.signin') }}">{{ t('signin') }}</a></p>
+  </div>
+</div>
+{% endblock %}

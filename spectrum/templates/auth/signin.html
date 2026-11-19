@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}{{ t('signin') }} · Spectrum{% endblock %}
+{% block content %}
+<div class="view" style="max-width:440px;margin:30px auto">
+  <div class="card" style="padding:28px">
+    <h1 style="font-size:24px">{{ t('signin') }}</h1>
+    <p style="color:var(--muted);margin:4px 0 18px;font-size:14px">Welcome back.</p>
+    {% if google_enabled %}
+    <a class="btn ghost" href="{{ url_for('accounts.google_start') }}" style="display:block;text-align:center;text-decoration:none">Continue with Google</a>
+    <div style="text-align:center;color:var(--muted);font-size:12px;margin:12px 0">or with email</div>
+    {% endif %}
+    {% if error %}<div class="msg err" role="alert">{{ error }}</div>{% endif %}
+    <form method="post" novalidate>
+      {{ csrf_input() }}<input type="hidden" name="next" value="{{ next }}">
+      <label class="l" for="email">Email</label>
+      <input class="field" style="width:100%" id="email" name="email" type="email" autocomplete="email" required autofocus>
+      <label class="l" for="password">Password</label>
+      <input class="field" style="width:100%" id="password" name="password" type="password" autocomplete="current-password" required>
+      {% if captcha_sitekey %}<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script><div class="cf-turnstile" data-sitekey="{{ captcha_sitekey }}" style="margin-top:14px"></div>{% endif %}
+      <button class="btn" type="submit" style="width:100%;margin-top:16px">{{ t('signin') }}</button>
+    </form>
+    <p style="text-align:center;font-size:13px;color:var(--muted);margin:14px 0 0">
+      <a class="link" href="{{ url_for('accounts.signup') }}">{{ t('signup') }}</a> · <a class="link" href="{{ url_for('accounts.forgot') }}">Forgot password</a>
+    </p>
+  </div>
+</div>
+{% endblock %}

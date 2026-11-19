@@ -185,3 +185,14 @@ footer{border-top:1px solid var(--line);padding-block:26px 90px;color:var(--mute
 .mnav a{padding:8px 12px;text-decoration:none;font-size:12px;font-weight:600;color:var(--muted);border-radius:10px}
 .mnav a.on{color:var(--accent)}
 @media (max-width:860px){@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* star rating input */
+.rate{display:inline-flex;flex-direction:row-reverse}
+.rate input{position:absolute;opacity:0;width:1px;height:1px}
+.rate label{font-size:22px;line-height:1;color:var(--line);cursor:pointer;padding:0 1px;transition:transform .12s}
+.rate input:checked~label,.rate label:hover,.rate label:hover~label{color:#e8a20c}
+.rate label:hover{transform:scale(1.15)}
+.rate input:focus-visible+label{outline:2px solid var(--accent);border-radius:4px}
+details summary::-webkit-details-marker{display:none}
+details[open]>summary{color:var(--accent)}
+.msg{padding:10px 12px;border-radius:10px;font-size:13px}

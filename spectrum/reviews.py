@@ -2,7 +2,7 @@
 from pathlib import Path
 
 from .extensions import db
-from .models import Review, ReviewImage
+from .models import Review, ReviewImage, ReviewLike, ReviewReply
 from . import strikes
 from .moderation import ModerationError, check_text, save_images
 
@@ -27,10 +27,10 @@ def _ratings(values):
     return out
 
 
-def _checked_text(user, body):
+def _checked_text(user, body, **limits):
     """check_text, but swearing and link attempts count as strikes against the author."""
     try:
-        return check_text(body)
+        return check_text(body, **limits)
     except ModerationError as e:
         if e.kind:
             strikes.record(user, e.kind)
@@ -67,3 +67,26 @@ def delete_review(actor, review, upload_dir):
         Path(upload_dir, img.filename).unlink(missing_ok=True)
     db.session.delete(review)
     db.session.commit()
+
+
+def toggle_like(user, review):
+    """Like or unlike. You cannot like your own review."""
+    if review.user_id == user.id:
+        raise ModerationError("You cannot like your own review.")
+    like = db.session.scalar(db.select(ReviewLike).where(ReviewLike.review_id == review.id, ReviewLike.user_id == user.id))
+    if like:
+        db.session.delete(like)
+    else:
+        db.session.add(ReviewLike(review_id=review.id, user_id=user.id))
+    db.session.commit()
+
+
+def add_reply(user, review, body):
+    """Replies follow the same rules as reviews: no links, no swearing (both count as strikes)."""
+    if user.is_banned:
+        raise ModerationError("Your account cannot post.")
+    text = _checked_text(user, body, min_len=2, max_len=1000)
+    reply = ReviewReply(review_id=review.id, user_id=user.id, body=text)
+    db.session.add(reply)
+    db.session.commit()
+    return reply

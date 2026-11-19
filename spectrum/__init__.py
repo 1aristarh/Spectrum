@@ -3,7 +3,7 @@ import os
 from dotenv import load_dotenv
 from flask import Flask
 
-from .extensions import db, login_manager, migrate
+from .extensions import csrf, db, limiter, login_manager, migrate
 
 load_dotenv()
 
@@ -16,21 +16,43 @@ def create_app(test_config=None):
         SQLALCHEMY_DATABASE_URI=os.environ.get("DATABASE_URL") or "sqlite:///" + os.path.join(app.instance_path, "spectrum.db"),
         MAX_CONTENT_LENGTH=8 * 1024 * 1024,
         PAGE_SIZE=24,
+        GOOGLE_CLIENT_ID=os.environ.get("GOOGLE_CLIENT_ID"),
+        GOOGLE_CLIENT_SECRET=os.environ.get("GOOGLE_CLIENT_SECRET"),
+        TURNSTILE_SITEKEY=os.environ.get("TURNSTILE_SITEKEY"),
+        TURNSTILE_SECRET=os.environ.get("TURNSTILE_SECRET"),
+        MAIL_SERVER=os.environ.get("MAIL_SERVER"),
+        MAIL_PORT=int(os.environ.get("MAIL_PORT", "587")),
+        MAIL_USERNAME=os.environ.get("MAIL_USERNAME"),
+        MAIL_PASSWORD=os.environ.get("MAIL_PASSWORD"),
+        MAIL_FROM=os.environ.get("MAIL_FROM", "Spectrum <no-reply@localhost>"),
+        RATELIMIT_STORAGE_URI="memory://",
+        SESSION_COOKIE_HTTPONLY=True,
+        SESSION_COOKIE_SAMESITE="Lax",
         UPLOAD_DIR=os.path.join(os.path.dirname(app.root_path), "uploads"),
     )
     if test_config:
         app.config.update(test_config)
+    if app.config.get("TESTING"):
+        app.config.setdefault("WTF_CSRF_ENABLED", False)
+        app.config.setdefault("RATELIMIT_ENABLED", False)
     os.makedirs(app.instance_path, exist_ok=True)
 
     db.init_app(app)
     migrate.init_app(app, db)
+    csrf.init_app(app)
+    limiter.init_app(app)
     login_manager.init_app(app)
-    login_manager.login_view = "main.home"
+    login_manager.login_view = "accounts.signin"
 
     from . import models  # noqa: F401  (register tables)
     from .blueprints.main import bp as main_bp
 
     app.register_blueprint(main_bp)
+    from .blueprints.accounts import bp as accounts_bp
+    from .blueprints.community import bp as community_bp
+
+    app.register_blueprint(accounts_bp)
+    app.register_blueprint(community_bp)
 
     from . import security
 

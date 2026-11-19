@@ -9,6 +9,9 @@
       <div class="shot">{{ phone_img(p) }}</div>
       <div class="row" style="margin-top:14px">
         <a class="btn sm ghost" href="{{ pa_url }}" target="_blank" rel="noopener" style="flex:1;text-align:center;text-decoration:none">{{ t('view360') }} ↗</a>
+        {% if current_user.is_authenticated %}
+        <form method="post" action="{{ url_for('accounts.favorite', slug=p.slug) }}" style="margin:0">{{ csrf_input() }}<button class="btn sm {{ '' if is_fav else 'ghost' }}" type="submit" style="width:100%">{{ '♥ ' ~ t('saved') if is_fav else '♡ ' ~ t('save') }}</button></form>
+        {% endif %}
         <button class="btn sm ghost cmp-inline" type="button" data-slug="{{ p.slug }}" data-label="{{ t('compare') }}" style="flex:0 0 auto;position:static;width:auto;height:auto;border-radius:9px;padding:6px 11px">+ {{ t('compare') }}</button>
       </div>
     </div>

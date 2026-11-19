@@ -116,6 +116,7 @@ class ReviewReply(db.Model):
     user_id = db.Column(db.ForeignKey("user.id"), nullable=False)
     body = db.Column(db.Text, nullable=False)
     created_at = db.Column(db.DateTime, default=utcnow)
+    user = db.relationship("User")
 
 
 class Report(db.Model):
@@ -160,3 +161,14 @@ class AdminLog(db.Model):
     action = db.Column(db.String(60), nullable=False)
     detail = db.Column(db.String(300))
     created_at = db.Column(db.DateTime, default=utcnow)
+
+
+class EmailCode(db.Model):
+    """Short-lived 6-digit code for email confirmation and password reset (only a hash is stored)."""
+
+    id = db.Column(db.Integer, primary_key=True)
+    user_id = db.Column(db.ForeignKey("user.id"), nullable=False, index=True)
+    purpose = db.Column(db.String(10), nullable=False)  # "verify" or "reset"
+    code_hash = db.Column(db.String(64), nullable=False)
+    expires_at = db.Column(db.DateTime, nullable=False)
+    attempts = db.Column(db.Integer, default=0, nullable=False)

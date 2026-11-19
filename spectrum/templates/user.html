@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}{{ u.username }} · Spectrum{% endblock %}
+{% block content %}
+<div class="view" style="max-width:720px">
+  <div class="row" style="gap:16px;margin-bottom:22px">
+    {% if u.avatar %}<img src="{{ url_for('community.upload', filename=u.avatar) }}" alt="" width="64" height="64" style="border-radius:50%;object-fit:cover">
+    {% else %}<span class="av" style="width:64px;height:64px;font-size:24px;background:var(--accent)">{{ u.username[0]|upper }}</span>{% endif %}
+    <div><h1 style="font-size:28px">{{ u.username }}</h1>
+      <div style="color:var(--muted)">Member since {{ u.created_at.strftime('%b %Y') }} · {{ reviews|length }} review{{ '' if reviews|length == 1 else 's' }}</div></div>
+  </div>
+  <section class="sec" style="margin-top:0"><div class="head"><h2>Reviews</h2></div>
+    {% for r in reviews %}
+    <article class="card rev"><a class="link" href="{{ url_for('main.phone', slug=r.phone.slug, tab='reviews') }}">{{ r.phone.full_name }}</a>
+      <p style="margin:6px 0 0">{{ r.body }}</p></article>
+    {% else %}<p style="color:var(--muted)">No reviews yet.</p>{% endfor %}
+  </section>
+  <p style="color:var(--muted);font-size:13px;margin-top:22px">Profiles are not listed anywhere on Spectrum. They can only be found with search.</p>
+</div>
+{% endblock %}

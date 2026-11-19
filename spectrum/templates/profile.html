@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% from "partials/macros.html" import card %}
+{% block title %}{{ current_user.username }} · Spectrum{% endblock %}
+{% block content %}
+<div class="view">
+  <div class="row" style="gap:16px;margin-bottom:22px">
+    {% if current_user.avatar %}<img src="{{ url_for('community.upload', filename=current_user.avatar) }}" alt="" width="64" height="64" style="border-radius:50%;object-fit:cover">
+    {% else %}<span class="av" style="width:64px;height:64px;font-size:24px;background:var(--accent)">{{ current_user.username[0]|upper }}</span>{% endif %}
+    <div><h1 style="font-size:28px">{{ current_user.username }}</h1><div style="color:var(--muted)">{{ current_user.email }}{% if not current_user.email_verified %} · not confirmed{% endif %}</div></div>
+  </div>
+  <form method="post" action="{{ url_for('accounts.avatar') }}" enctype="multipart/form-data" class="row" style="margin-bottom:8px">
+    {{ csrf_input() }}
+    <input class="field" type="file" name="avatar" accept="image/jpeg,image/png,image/webp" aria-label="New avatar" required><button class="btn sm ghost" type="submit">Change avatar</button>
+  </form>
+
+  <section class="sec"><div class="head"><h2>Favorite phones</h2></div>
+    {% if favs %}<div class="grid">{% for p in favs %}{{ card(p, loop.index0) }}{% endfor %}</div>
+    {% else %}<p style="color:var(--muted)">Nothing saved yet. Use "Save" on a phone page.</p>{% endif %}
+  </section>
+
+  <section class="sec"><div class="head"><h2>My reviews</h2></div>
+    {% for r in reviews %}
+    <article class="card rev"><a class="link" href="{{ url_for('main.phone', slug=r.phone.slug, tab='reviews') }}">{{ r.phone.full_name }}</a>
+      <p style="margin:6px 0 0">{{ r.body }}</p></article>
+    {% else %}<p style="color:var(--muted)">You have not written any reviews yet.</p>{% endfor %}
+  </section>
+</div>
+{% endblock %}
