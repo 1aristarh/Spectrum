@@ -3,13 +3,17 @@
 Each source is independent: if one fails after its retries, the others still run and the old data stays.
 The scheduler simply calls this again the next day.
 """
+import hashlib
 import logging
 import re
 import time
 from datetime import datetime, timedelta, timezone
 
 from .extensions import db
-from .importers import dxomark, gsmarena, ifixit, wikidata
+from flask import current_app
+
+from . import images
+from .importers import dxomark, gsmarena, http, ifixit, wikidata
 from .models import Phone
 
 log = logging.getLogger(__name__)
@@ -146,12 +150,69 @@ def sync_gsmarena(brands=gsmarena.fetch_brands, listing=gsmarena.fetch_listing, 
     return done, matched
 
 
+def image_candidates(url):
+    """The photo URL, then the same path on dxomark.com: some entries point at .cn/.fr hosts that often do not load."""
+    m = re.match(r"(https?://)(www\.dxomark\.(?:cn|fr))(/.*)", url or "")
+    return [url, f"{m.group(1)}www.dxomark.com{m.group(3)}"] if m else [url]
+
+
+def image_dir():
+    import os
+
+    path = current_app.config.get("PHONE_IMAGE_DIR") or os.path.join(current_app.instance_path, "phone_images")
+    os.makedirs(path, exist_ok=True)
+    return path
+
+
+def sync_images(fetch=None, pause=0.3, limit=None):
+    """Download each phone's photo once, cut out the white background and keep our own copy.
+
+    The file name contains a hash of the source URL, so a new source photo is picked up automatically.
+    Returns (processed, background_removed, failed). Failed phones simply show the placeholder.
+    """
+    import os
+
+    fetch = fetch or (lambda url: http.get(url, headers={"User-Agent": http.BROWSER_UA}, tries=2, base_delay=3).content)
+    folder, done, cut, failed = image_dir(), 0, 0, 0
+    todo = db.session.scalars(db.select(Phone).where(Phone.image_url.isnot(None))).all()
+    for p in todo:
+        name = f"{p.slug}-{hashlib.sha1(p.image_url.encode()).hexdigest()[:8]}.webp"
+        if p.image_file == name and os.path.exists(os.path.join(folder, name)):
+            continue
+        if limit is not None and done + failed >= limit:
+            break
+        try:
+            data = None
+            for candidate in image_candidates(p.image_url):
+                try:
+                    data = fetch(candidate)
+                    break
+                except Exception as e:
+                    log.warning("photo for %s failed at %s: %s", p.full_name, candidate, str(e)[:80])
+            if data is None:
+                raise RuntimeError("no source worked")
+            data, removed = images.cutout(data)
+        except Exception as e:  # a broken photo must not stop the batch
+            log.warning("photo for %s skipped: %s", p.full_name, e)
+            failed += 1
+            continue
+        with open(os.path.join(folder, name), "wb") as f:
+            f.write(data)
+        p.image_file = name
+        db.session.commit()
+        done += 1
+        cut += removed
+        time.sleep(pause)
+    return done, cut, failed
+
+
 def run_update(sources=None):
     """Run every source; return a summary dict. `sources` lets tests inject fakes."""
-    src = {"dxomark": dxomark.fetch, "wikidata": wikidata.fetch, "gsmarena": sync_gsmarena, "ifixit": sync_ifixit,
+    src = {"dxomark": dxomark.fetch, "wikidata": wikidata.fetch, "gsmarena": sync_gsmarena, "images": sync_images,
+           "ifixit": sync_ifixit,
            **(sources or {})}
     summary = {}
-    for name in ("dxomark", "wikidata", "gsmarena", "ifixit"):
+    for name in ("dxomark", "wikidata", "gsmarena", "images", "ifixit"):
         try:
             if name == "dxomark":
                 summary[name] = sync_dxomark(src[name]())

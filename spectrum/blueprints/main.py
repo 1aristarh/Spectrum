@@ -2,7 +2,7 @@ import os
 from urllib.parse import quote
 
 from flask import (Blueprint, abort, current_app, make_response, redirect, render_template, request,
-                   url_for)
+                   send_from_directory, url_for)
 
 from flask_login import current_user
 
@@ -135,6 +135,14 @@ def compare():
 @bp.get("/sources")
 def sources():
     return render_template("sources.html")
+
+
+@bp.get("/img/phone/<path:filename>")
+def phone_image(filename):
+    """Our cut-out copies. The file name includes a hash of the source, so it can be cached for a year."""
+    from ..updater import image_dir
+
+    return send_from_directory(image_dir(), filename, max_age=31536000)
 
 
 @bp.get("/privacy")

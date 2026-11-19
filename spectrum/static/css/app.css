@@ -208,3 +208,9 @@ dialog.confirm{width:min(420px,calc(100% - 32px));padding:24px;color:var(--fg);b
 dialog.confirm::backdrop{background:rgba(5,8,14,.55);backdrop-filter:blur(3px)}
 dialog.confirm p{margin:0 0 18px;font-size:15px;line-height:1.5}
 dialog.confirm .row{justify-content:flex-end}
+
+/* phone photos: cut-out PNG/WebP on the card colour, with a soft shadow so dark phones stay visible in dark mode */
+.phone-photo{height:92%;max-width:92%;object-fit:contain;filter:drop-shadow(0 8px 14px rgba(0,0,0,.22));transition:transform .35s}
+.pc:hover .phone-photo{transform:scale(1.05) rotate(-1.5deg)}
+.phone-ph{height:70%;max-width:70%}
+.pit .th .phone-photo{height:34px;filter:none}.pit .th .phone-ph{height:30px}

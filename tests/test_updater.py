@@ -83,7 +83,7 @@ def test_run_update_isolates_failures(app):
     def broken():
         raise RuntimeError("down")
 
-    out = updater.run_update({"dxomark": lambda: [ROW], "wikidata": broken, "gsmarena": lambda: (0, 0), "ifixit": lambda: (0, 0)})
+    out = updater.run_update({"dxomark": lambda: [ROW], "wikidata": broken, "gsmarena": lambda: (0, 0), "images": lambda: (0, 0, 0), "ifixit": lambda: (0, 0)})
     assert out["dxomark"] == (1, 0) and out["wikidata"].startswith("failed") and out["ifixit"] == (0, 0)
 
 

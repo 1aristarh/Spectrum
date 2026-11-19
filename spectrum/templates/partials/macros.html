@@ -1,7 +1,7 @@
 {# shared pieces #}
 {% macro phone_img(p) -%}
-  {% if p.image_url %}<img src="{{ p.image_url }}" alt="{{ p.full_name }}" loading="lazy" style="height:92%;max-width:90%;object-fit:contain" referrerpolicy="no-referrer">
-  {% else %}<svg viewBox="0 0 100 200" aria-hidden="true"><rect x="8" y="4" width="84" height="192" rx="16" fill="var(--line)"/><rect x="18" y="14" width="30" height="30" rx="9" fill="var(--muted)" opacity=".45"/></svg>{% endif %}
+  {% if p.image_file %}<img class="phone-photo" src="{{ url_for('main.phone_image', filename=p.image_file) }}" alt="{{ p.full_name }}" loading="lazy" decoding="async">
+  {% else %}<svg class="phone-ph" viewBox="0 0 100 200" role="img" aria-label="{{ p.full_name }}"><rect x="20" y="10" width="60" height="180" rx="12" fill="var(--line)"/><rect x="26" y="20" width="48" height="146" rx="6" fill="var(--bg)" opacity=".6"/><circle cx="50" cy="178" r="4" fill="var(--bg)" opacity=".6"/><text x="50" y="102" text-anchor="middle" font-size="15" font-weight="700" fill="var(--muted)" font-family="Inter,system-ui,sans-serif">{{ p.brand[:2]|upper }}</text></svg>{% endif %}
 {%- endmacro %}
 
 {% macro card(p, i=0) -%}

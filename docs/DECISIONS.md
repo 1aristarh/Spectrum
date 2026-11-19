@@ -78,6 +78,13 @@ page, data updates itself daily.
 - Wikidata field coverage still to be measured. DXOMARK/Wikidata name matching to be designed.
 - Hosting: PythonAnywhere free tier restricts outbound requests (affects the updater). Decide at the end.
 
+## Phone photos
+- DXOMARK photos are JPEGs on a white background. The updater's `images` step downloads each photo once, flood-fills the
+  white that touches the edge (white inside the phone is kept), crops to the phone and stores a transparent WebP copy in
+  `instance/phone_images/` (served at `/img/phone/<file>`, cached for a year). We never hotlink third-party photos.
+- Some DXOMARK entries use dxomark.cn / dxomark.fr hosts that do not load everywhere; the updater falls back to the same
+  path on dxomark.com. Phones with no photo at all show a placeholder with the brand initials (3 of 396 right now).
+
 ## Rule: irreversible actions ask first
 Any action that cannot be undone (ban, sending a warning, dismissing reports, deleting a review or post, sending a report)
 must show the in-page confirmation dialog: put `data-confirm="question" data-confirm-ok="Label"` (and `data-danger` for

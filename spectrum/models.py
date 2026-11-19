@@ -17,7 +17,8 @@ class Phone(db.Model):
     brand = db.Column(db.String(60), nullable=False, index=True)
     name = db.Column(db.String(120), nullable=False)
     release_year = db.Column(db.Integer, index=True)
-    image_url = db.Column(db.String(500))
+    image_url = db.Column(db.String(500))  # source picture (DXOMARK)
+    image_file = db.Column(db.String(120))  # our cut-out copy on disk (transparent background)
     specs = db.Column(db.JSON, default=dict)  # flexible spec fields, grouped
     # scores from other sources; NULL means "no score" (shown as "new")
     ifixit_score = db.Column(db.Float)
