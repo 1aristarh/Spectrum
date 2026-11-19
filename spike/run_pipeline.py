@@ -16,17 +16,7 @@ def stamp(msg):
 
 
 with app.app_context():
-    # 1. phones whose names contain '+' may have been matched to the wrong model: start them over
-    for p in db.session.scalars(db.select(Phone).where(Phone.name.contains("+"))):
-        keep = {"General": {"Released": (p.specs or {}).get("General", {}).get("Released")}}
-        p.specs, p.gsmarena_url, p.gsmarena_checked_at = keep, None, None
-        p.ifixit_score = p.ifixit_url = p.ifixit_checked_at = None
-        p.wikidata_id = None
-    # 2. phones that were never matched get another try (the listing is now read page by page to the end)
-    for p in db.session.scalars(db.select(Phone).where(Phone.gsmarena_url.is_(None))):
-        p.gsmarena_checked_at = None
-    db.session.commit()
-
+    # (the '+' reset and the retry of unmatched phones were already done in the first run)
     updater.GSMARENA_BATCH = 1000
     stamp(f"specs + matching: {updater.sync_gsmarena(pause=3.0)}")
     stamp(f"photo urls: {updater.sync_gsmarena_photos(batch=1000, pause=3.0)}")

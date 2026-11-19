@@ -124,3 +124,16 @@ def test_cn_and_fr_hosts_fall_back_to_dxomark_com(app, tmp_path):
 
     assert updater.sync_images(fetch=fetch, pause=0) == (1, 1, 0)
     assert tried == ["https://www.dxomark.cn/a/b.jpg", "https://www.dxomark.com/a/b.jpg"]
+
+
+def test_phones_that_fill_the_frame_still_get_their_thin_white_edges_removed():
+    """GSMArena composites often touch the frame: only slivers of white remain at the corners."""
+    im = Image.new("RGB", (200, 150), (255, 255, 255))
+    px = im.load()
+    for x in range(4, 196):  # dark body covering almost the whole picture
+        for y in range(3, 147):
+            px[x, y] = (30, 40, 90)
+    b = io.BytesIO()
+    im.save(b, "JPEG", quality=95)
+    out, removed = images.cutout(b.getvalue())
+    assert removed is True and alpha_of(out)[0, 0] == 0

@@ -10,7 +10,7 @@ import numpy as np
 from PIL import Image
 
 TOLERANCE = 16  # how far from pure white a pixel may be and still count as background
-MIN_BG, MAX_BG = 0.08, 0.97  # share of the picture that must be background: below = not a white backdrop, above = failed
+MIN_BG, MAX_BG = 0.002, 0.97  # share that must be background: ~0 = no white at the edges (not a white backdrop), above max = failed
 MAX_SIDE = 1000
 PAD = 0.04
 
