@@ -79,11 +79,16 @@ page, data updates itself daily.
 - Hosting: PythonAnywhere free tier restricts outbound requests (affects the updater). Decide at the end.
 
 ## Phone photos
-- DXOMARK photos are JPEGs on a white background. The updater's `images` step downloads each photo once, flood-fills the
-  white that touches the edge (white inside the phone is kept), crops to the phone and stores a transparent WebP copy in
+- DXOMARK's pictures turned out to be close-ups and crops, inconsistent and low quality, so they are **not used**.
+- Photo = the first press picture from the phone's GSMArena "more pictures" page: one consistent style (front, back and
+  side on white, about 700 px tall). The main 160x212 thumbnail was rejected as too small.
+- The updater's `images` step downloads each photo once, flood-fills the white that touches the edge (white inside the
+  phone is kept), drops stray specks such as watermark letters, crops, and stores a transparent WebP copy in
   `instance/phone_images/` (served at `/img/phone/<file>`, cached for a year). We never hotlink third-party photos.
-- Some DXOMARK entries use dxomark.cn / dxomark.fr hosts that do not load everywhere; the updater falls back to the same
-  path on dxomark.com. Phones with no photo at all show a placeholder with the brand initials (3 of 396 right now).
+- Phones with no GSMArena photo show a placeholder with the brand initials.
+- Rights note: GSMArena's composites carry a small GSMArena watermark and belong to them. Fine for a course demo; if the
+  site goes public, ask GSMArena for permission or switch to manufacturer press images.
+- Name matching keeps '+' ('Galaxy S23+' is not 'Galaxy S23'); this fixed phones that could have got the wrong model's data.
 
 ## Rule: irreversible actions ask first
 Any action that cannot be undone (ban, sending a warning, dismissing reports, deleting a review or post, sending a report)

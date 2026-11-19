@@ -83,7 +83,7 @@ def test_run_update_isolates_failures(app):
     def broken():
         raise RuntimeError("down")
 
-    out = updater.run_update({"dxomark": lambda: [ROW], "wikidata": broken, "gsmarena": lambda: (0, 0), "images": lambda: (0, 0, 0), "ifixit": lambda: (0, 0)})
+    out = updater.run_update({"dxomark": lambda: [ROW], "wikidata": broken, "gsmarena": lambda: (0, 0), "gsm_photos": lambda: (0, 0), "images": lambda: (0, 0, 0), "ifixit": lambda: (0, 0)})
     assert out["dxomark"] == (1, 0) and out["wikidata"].startswith("failed") and out["ifixit"] == (0, 0)
 
 
@@ -138,3 +138,37 @@ def test_sync_gsmarena_stops_when_blocked_and_retries_later(app):
     updater.sync_gsmarena(brands=lambda: {"apple": ("apple", "48"), "google": ("google", "107")},
                           listing=lambda s, b: [("iPhone 15", "a-1.php"), ("Pixel 8", "g-2.php")], specs=blocked, pause=0)
     assert all(p.gsmarena_checked_at is None for p in db.session.scalars(db.select(Phone)))  # tried again next run
+
+
+def test_plus_models_are_not_confused_with_the_base_model(app):
+    """Regression: 'Galaxy S23+' used to match 'Galaxy S23' because punctuation was stripped from names."""
+    from spectrum.importers import gsmarena
+
+    assert gsmarena.norm("Galaxy S23+") != gsmarena.norm("Galaxy S23") and gsmarena.norm("Mi 10 S") == gsmarena.norm("Mi 10S")
+    updater.sync_dxomark([{**ROW, "brand": "Samsung", "model": "Galaxy S23+", "name": "Samsung Galaxy S23+"}])
+    listing = [("Galaxy S23", "s23-1.php"), ("Galaxy S23+", "s23plus-2.php"), ("Galaxy S23 Ultra", "s23u-3.php")]
+    updater.sync_gsmarena(brands=lambda: {"samsung": ("samsung", "9")}, listing=lambda s, b: listing,
+                          specs=lambda path: {}, pause=0)
+    assert db.session.scalar(db.select(Phone)).gsmarena_url.endswith("s23plus-2.php")
+
+
+def test_gsmarena_photo_step_sets_photo_and_remembers_misses(app):
+    from spectrum.importers import gsmarena
+
+    assert gsmarena.pictures_path("samsung_galaxy_s24-12773.php") == "samsung_galaxy_s24-pictures-12773.php"
+    html = '<img src="https://fdn2.gsmarena.com/vv/pics/a/a-1.jpg"> <img src="https://fdn2.gsmarena.com/vv/pics/a/a-2.jpg">'
+    assert gsmarena.parse_gallery(html)[0].endswith("a-1.jpg")
+    updater.sync_dxomark([ROW, {**ROW, "model": "Pixel 8", "brand": "Google", "name": "Google Pixel 8"}])
+    for p in db.session.scalars(db.select(Phone)):
+        p.gsmarena_url = gsmarena.BASE + p.slug + "-1.php"
+    db.session.commit()
+    result = updater.sync_gsmarena_photos(photo=lambda path: "https://x/a.jpg" if "iphone" in path else None, pause=0)
+    assert result == (2, 1)
+    phones = {p.name: p for p in db.session.scalars(db.select(Phone))}
+    assert phones["iPhone 15"].image_url == "https://x/a.jpg" and phones["Pixel 8"].image_url is None
+    assert updater.sync_gsmarena_photos(photo=lambda p: "never", pause=0) == (0, 0)  # both were checked: not asked again
+
+
+def test_dxomark_sync_no_longer_sets_the_photo(app):
+    updater.sync_dxomark([ROW])
+    assert db.session.scalar(db.select(Phone)).image_url is None

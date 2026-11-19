@@ -25,8 +25,7 @@ def _text(url, pause):
     return r.text
 
 
-def norm(s):
-    return re.sub(r"[^a-z0-9]", "", s.lower())
+from .names import norm  # noqa: E402  (shared across sources)
 
 
 def parse_brands(html):
@@ -69,18 +68,45 @@ def fetch_brands():
     return parse_brands(_text("makers.php3", 0))
 
 
-def fetch_listing(slug, brand_id, max_pages=4):
-    out = []
+def fetch_listing(slug, brand_id, max_pages=25, pause=2.5):
+    """All pages of a brand listing (newest first), stopping at the first empty or repeated page."""
+    import time
+
+    out, seen = [], set()
     for page in range(1, max_pages + 1):
         try:
             rows = parse_listing(_text(listing_url(slug, brand_id, page), 0))
         except http.requests.HTTPError:
             break  # past the last page
-        if not rows:
+        new = [r for r in rows if r[1] not in seen]
+        if not new:
             break
-        out += rows
+        seen.update(r[1] for r in new)
+        out += new
+        time.sleep(pause)
     return out
 
 
 def fetch_specs(path):
     return parse_specs(_text(path, 0))
+
+
+def pictures_path(phone_path):
+    """'samsung_galaxy_s24-12773.php' -> 'samsung_galaxy_s24-pictures-12773.php'."""
+    m = re.fullmatch(r"([a-z0-9_]+)-(\d+)\.php", phone_path)
+    return f"{m.group(1)}-pictures-{m.group(2)}.php" if m else None
+
+
+def parse_gallery(html):
+    """Official press pictures from a phone's 'more pictures' page, in order (the first is the front/back composite)."""
+    urls = re.findall(r'(https://fdn2?\.gsmarena\.com/vv/pics/[^"\s>]+\.(?:jpg|jpeg|png))', html)
+    return list(dict.fromkeys(urls))
+
+
+def fetch_photo(phone_path):
+    """URL of the phone's main press picture, or None."""
+    path = pictures_path(phone_path)
+    if not path:
+        return None
+    gallery = parse_gallery(_text(path, 0))
+    return gallery[0] if gallery else None

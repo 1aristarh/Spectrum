@@ -31,6 +31,7 @@ class Phone(db.Model):
     dxo_url = db.Column(db.String(300))
     gsmarena_url = db.Column(db.String(300))
     gsmarena_checked_at = db.Column(db.DateTime)
+    gsm_photo_checked_at = db.Column(db.DateTime)  # last time we looked for a GSMArena press photo
     phonearena_url = db.Column(db.String(300))  # outbound link for 360 view
     updated_at = db.Column(db.DateTime, default=utcnow, onupdate=utcnow)
 

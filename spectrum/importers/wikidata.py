@@ -25,8 +25,7 @@ SELECT ?p ?label ?mfrLabel ?date ?mass ?height ?width ?thick ?storage ?cpuLabel 
 """
 
 
-def norm(s):
-    return re.sub(r"[^a-z0-9]", "", s.lower())
+from .names import norm  # noqa: E402  (shared across sources)
 
 
 def _v(b, k):

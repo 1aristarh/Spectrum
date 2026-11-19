@@ -45,7 +45,6 @@ def sync_dxomark(rows):
         else:
             updated += 1
         p.release_year = int(r["date"][:4])
-        p.image_url = r["image"] or p.image_url
         p.dxo_url = r["url"] or p.dxo_url
         p.dxo_camera = r["camera"]
         p.dxo_display = r["display"]
@@ -206,13 +205,45 @@ def sync_images(fetch=None, pause=0.3, limit=None):
     return done, cut, failed
 
 
+GSM_PHOTO_BATCH = 40
+GSM_PHOTO_RECHECK = timedelta(days=90)
+
+
+def sync_gsmarena_photos(photo=gsmarena.fetch_photo, pause=3.0, now=None, batch=None):
+    """Use GSMArena's first press picture (front, back and side on white) as the phone's photo: one consistent style.
+
+    DXOMARK's own pictures are close-ups and crops, so they are not used. Phones without a GSMArena photo show a
+    placeholder. Stops for the day if GSMArena shows a bot challenge.
+    """
+    now = (now or datetime.now(timezone.utc)).replace(tzinfo=None)
+    todo = db.session.scalars(
+        db.select(Phone).where(
+            Phone.gsmarena_url.isnot(None),
+            Phone.gsm_photo_checked_at.is_(None) | (Phone.gsm_photo_checked_at < now - GSM_PHOTO_RECHECK))
+        .order_by(Phone.gsm_photo_checked_at.is_(None).desc(), Phone.release_year.desc())
+        .limit(batch or GSM_PHOTO_BATCH)).all()
+    found = 0
+    try:
+        for p in todo:
+            url = photo(p.gsmarena_url.removeprefix(gsmarena.BASE))
+            if url:
+                p.image_url, found = url, found + 1
+            p.gsm_photo_checked_at = now
+            db.session.commit()
+            time.sleep(pause)
+    except gsmarena.Blocked as e:
+        db.session.commit()
+        log.warning("GSMArena showed a bot challenge (%s); photos continue another day", e)
+    return len(todo), found
+
+
 def run_update(sources=None):
     """Run every source; return a summary dict. `sources` lets tests inject fakes."""
-    src = {"dxomark": dxomark.fetch, "wikidata": wikidata.fetch, "gsmarena": sync_gsmarena, "images": sync_images,
+    src = {"dxomark": dxomark.fetch, "wikidata": wikidata.fetch, "gsmarena": sync_gsmarena, "gsm_photos": sync_gsmarena_photos, "images": sync_images,
            "ifixit": sync_ifixit,
            **(sources or {})}
     summary = {}
-    for name in ("dxomark", "wikidata", "gsmarena", "images", "ifixit"):
+    for name in ("dxomark", "wikidata", "gsmarena", "gsm_photos", "images", "ifixit"):
         try:
             if name == "dxomark":
                 summary[name] = sync_dxomark(src[name]())

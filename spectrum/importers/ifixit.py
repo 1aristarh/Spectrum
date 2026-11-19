@@ -6,8 +6,7 @@ from . import http
 API = "https://www.ifixit.com/api/2.0"
 
 
-def norm(s):
-    return re.sub(r"[^a-z0-9]", "", s.lower())
+from .names import norm  # noqa: E402  (shared across sources)
 
 
 def find_title(results, wanted):

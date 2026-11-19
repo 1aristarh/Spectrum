@@ -15,6 +15,17 @@ MAX_SIDE = 1000
 PAD = 0.04
 
 
+def _drop_specks(alpha, min_share=0.008):
+    """Remove small disconnected bits (a watermark's letters, dust) so they do not stretch the crop."""
+    n, labels, stats, _ = cv2.connectedComponentsWithStats((alpha > 8).astype(np.uint8), connectivity=8)
+    if n <= 2:
+        return alpha
+    areas = stats[1:, cv2.CC_STAT_AREA]
+    keep = np.zeros(n, bool)
+    keep[1:] = areas >= areas.sum() * min_share
+    return np.where(keep[labels], alpha, 0).astype(np.uint8)
+
+
 def cutout(data):
     """Return (webp_bytes, removed_background) for a photo given as bytes."""
     img = Image.open(io.BytesIO(data)).convert("RGB")
@@ -37,6 +48,7 @@ def cutout(data):
         return out.getvalue(), False
     back = cv2.dilate(back.astype(np.uint8), np.ones((3, 3), np.uint8)).astype(bool)  # eat the light JPEG halo
     alpha = np.where(back, 0, 255).astype(np.uint8)
+    alpha = _drop_specks(alpha)
     alpha = cv2.GaussianBlur(alpha, (3, 3), 0)  # soft, anti-aliased edge
     rgba = np.dstack([rgb, alpha])
     ys, xs = np.where(alpha > 8)
