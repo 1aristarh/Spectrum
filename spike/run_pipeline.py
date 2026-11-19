@@ -17,6 +17,10 @@ def stamp(msg):
 
 with app.app_context():
     # (the '+' reset and the retry of unmatched phones were already done in the first run)
+    # retry every phone that has no GSMArena page yet (listings are now read to the end, with brand aliases)
+    for p in db.session.scalars(db.select(Phone).where(Phone.gsmarena_url.is_(None))):
+        p.gsmarena_checked_at = None
+    db.session.commit()
     updater.GSMARENA_BATCH = 1000
     stamp(f"specs + matching: {updater.sync_gsmarena(pause=3.0)}")
     stamp(f"photo urls: {updater.sync_gsmarena_photos(batch=1000, pause=3.0)}")

@@ -172,3 +172,36 @@ def test_gsmarena_photo_step_sets_photo_and_remembers_misses(app):
 def test_dxomark_sync_no_longer_sets_the_photo(app):
     updater.sync_dxomark([ROW])
     assert db.session.scalar(db.select(Phone)).image_url is None
+
+
+def test_brand_parser_reads_every_layout():
+    from spectrum.importers import gsmarena
+
+    html = ('<a href="acer-phones-59.php">Acer<br><span>93 devices</span></a>'
+            '<a href="blackshark-phones-107.php"><strong>Black Shark</strong><br><span>20 devices</span></a>'
+            '<a href="xiaomi-phones-80.php">Xiaomi</a>')
+    assert gsmarena.parse_brands(html) == {"acer": ("acer", "59"), "blackshark": ("blackshark", "107"), "xiaomi": ("xiaomi", "80")}
+
+
+def test_chip_variants_match_the_single_gsmarena_entry(app):
+    updater.sync_dxomark([{**ROW, "brand": "Samsung", "model": "Galaxy S10+ (Exynos)", "name": "Samsung Galaxy S10+ (Exynos)"},
+                          {**ROW, "brand": "Samsung", "model": "Galaxy S10 5G (Exynos)", "name": "Samsung Galaxy S10 5G (Exynos)"}])
+    listing = [("Galaxy S10", "s10-1.php"), ("Galaxy S10+", "s10plus-2.php"), ("Galaxy S10 5G", "s10-5g-3.php")]
+    updater.sync_gsmarena(brands=lambda: {"samsung": ("samsung", "9")}, listing=lambda s, b: listing, specs=lambda path: {}, pause=0)
+    got = {p.name: p.gsmarena_url.rsplit("/", 1)[-1] for p in db.session.scalars(db.select(Phone))}
+    assert got == {"Galaxy S10+ (Exynos)": "s10plus-2.php", "Galaxy S10 5G (Exynos)": "s10-5g-3.php"}
+
+
+def test_brand_parser_accepts_unquoted_hrefs():
+    from spectrum.importers import gsmarena
+
+    assert gsmarena.parse_brands("<a href=acer-phones-59.php>Acer<br><span>93 devices</span></a>") == {"acer": ("acer", "59")}
+
+
+def test_poco_and_black_shark_are_found_under_xiaomi(app):
+    updater.sync_dxomark([{**ROW, "brand": "POCO", "model": "X3 NFC", "name": "POCO X3 NFC"},
+                          {**ROW, "brand": "Black Shark", "model": "Black Shark 3 Pro", "name": "Black Shark 3 Pro"}])
+    listing = [("Poco X3 NFC", "poco-1.php"), ("Black Shark 3 Pro", "bs3pro-2.php"), ("Redmi Note 9", "r9-3.php")]
+    updater.sync_gsmarena(brands=lambda: {"xiaomi": ("xiaomi", "80")}, listing=lambda s, b: listing, specs=lambda path: {}, pause=0)
+    got = {p.name: p.gsmarena_url.rsplit("/", 1)[-1] for p in db.session.scalars(db.select(Phone))}
+    assert got == {"X3 NFC": "poco-1.php", "Black Shark 3 Pro": "bs3pro-2.php"}

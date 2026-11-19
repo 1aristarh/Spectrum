@@ -31,8 +31,11 @@ from .names import norm  # noqa: E402  (shared across sources)
 def parse_brands(html):
     """{normalised brand: (listing path, brand id)}."""
     out = {}
-    for slug, brand_id, name in re.findall(r'<a href="([a-z0-9_-]+)-phones-(\d+)\.php">([^<]+)<', html):
-        out[norm(unescape(name))] = (slug, brand_id)
+    # the link text is the brand name, sometimes followed by <br><span>NN devices</span>, sometimes wrapped in other tags
+    for slug, brand_id, inner in re.findall(r'<a href="?([a-z0-9_-]+)-phones-(\d+)\.php"?[^>]*>(.*?)</a>', html, re.S):
+        name = unescape(re.split(r"<", re.sub(r"^\s*(<[^>]+>\s*)*", "", inner), maxsplit=1)[0]).strip()
+        if name:
+            out.setdefault(norm(name), (slug, brand_id))
     return out
 
 
@@ -68,7 +71,7 @@ def fetch_brands():
     return parse_brands(_text("makers.php3", 0))
 
 
-def fetch_listing(slug, brand_id, max_pages=25, pause=2.5):
+def fetch_listing(slug, brand_id, max_pages=60, pause=2.5):
     """All pages of a brand listing (newest first), stopping at the first empty or repeated page."""
     import time
 

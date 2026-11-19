@@ -95,13 +95,22 @@ def sync_ifixit(lookup=ifixit.repairability, pause=0.5, now=None):
     return len(todo), found
 
 
+# brands that GSMArena files under another maker's listing
+BRAND_ALIAS = {"poco": "xiaomi", "blackshark": "xiaomi", "nubia": "zte"}
 GSMARENA_BATCH = 40  # phone pages read per run; the rest follow on the next days
 GSMARENA_RECHECK = timedelta(days=90)
 
 
+CHIP_VARIANT = re.compile(r"\s*\((?:[^)]*(?:exynos|snapdragon|mediatek|dimensity|qualcomm|global|china)[^)]*)\)", re.I)
+
+
 def _match_listing(p, listing):
-    """Find this phone's GSMArena page in a brand listing by comparing normalised names."""
-    wanted = {gsmarena.norm(p.name), gsmarena.norm(p.full_name)}
+    """Find this phone's GSMArena page in a brand listing by comparing normalised names.
+
+    A chip variant such as "(Exynos)" is dropped: GSMArena lists one entry for such phones.
+    """
+    plain = CHIP_VARIANT.sub("", p.name).strip()
+    wanted = {gsmarena.norm(p.name), gsmarena.norm(p.full_name), gsmarena.norm(plain), gsmarena.norm(_full(p.brand, plain))}
     for name, href in listing:
         n = gsmarena.norm(name)
         if n in wanted or gsmarena.norm(p.brand) + n in wanted:
@@ -125,7 +134,8 @@ def sync_gsmarena(brands=gsmarena.fetch_brands, listing=gsmarena.fetch_listing, 
     try:
         for p in todo:
             if not p.gsmarena_url:
-                b = known.get(gsmarena.norm(p.brand))
+                key = gsmarena.norm(p.brand)
+                b = known.get(BRAND_ALIAS.get(key, key))
                 if b:
                     if b not in cache:
                         cache[b] = listing(*b)
