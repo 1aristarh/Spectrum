@@ -49,10 +49,19 @@ def create_app(test_config=None):
 
     app.register_blueprint(main_bp)
     from .blueprints.accounts import bp as accounts_bp
+    from .blueprints.admin import bp as admin_bp, create_admin
     from .blueprints.community import bp as community_bp
 
     app.register_blueprint(accounts_bp)
     app.register_blueprint(community_bp)
+    app.register_blueprint(admin_bp, url_prefix=os.environ.get("ADMIN_PATH", "/admin"))
+    app.cli.add_command(create_admin)
+
+    from . import posts as post_svc
+    import re as _re
+
+    app.jinja_env.filters["md"] = lambda s: __import__("markupsafe").Markup(post_svc.render_md(s))
+    app.jinja_env.filters["md_plain"] = lambda s: _re.sub(r"\s+", " ", _re.sub(r"<[^>]+>", " ", post_svc.render_md(s))).strip()
 
     from . import security
 

@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Admin · Spectrum{% endblock %}
+{% block content %}
+<div class="view">
+  <h1 style="font-size:34px;margin-bottom:14px">Admin</h1>
+  <div class="tabs">
+    {% for ep, label in [('admin.users', 'Users'), ('admin.posts', 'Front page'), ('admin.log', 'Log')] %}
+    <a href="{{ url_for(ep) }}" style="text-decoration:none;padding:10px 14px;font-weight:600;white-space:nowrap;border-bottom:2px solid {{ 'var(--accent)' if request.endpoint == ep else 'transparent' }};color:{{ 'var(--fg)' if request.endpoint == ep else 'var(--muted)' }}">{{ label }}</a>
+    {% endfor %}
+  </div>
+  {% block admin %}{% endblock %}
+</div>
+{% endblock %}

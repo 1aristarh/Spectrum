@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Privacy · Spectrum{% endblock %}
+{% block content %}
+<div class="view prose" style="max-width:680px">
+  <h1 style="font-size:34px;margin-bottom:12px">Privacy</h1>
+  <p>Spectrum has no ads and no tracking scripts. This is what we keep, and why.</p>
+  <h2>Your account</h2>
+  <p>Your email address, username and a hashed password. The email is used only to confirm your account and to reset your password. You can sign in with Google instead; we then keep only your email and an identifier from Google.</p>
+  <h2>Your content</h2>
+  <p>Reviews, replies, favorites and the photos you upload. Photos are checked automatically by a model that runs on our own server; they are not sent to anyone else.</p>
+  <h2>IP addresses</h2>
+  <p>We never store your IP address. When you sign up we keep a salted one-way hash of it. It cannot be turned back into an address; it only lets the admin block someone who was banned for abuse.</p>
+  <h2>Moderation</h2>
+  <p>Posting links or swearing in reviews is blocked and counted. Accounts that pile up blocked posts or reports are flagged for the admin, who may warn or ban them. Rudeness on its own is not tracked.</p>
+  <h2>Cookies</h2>
+  <p>Only what the site needs: your sign-in session, your language, and (in your browser's own storage) your theme and the phones you picked to compare.</p>
+</div>
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends "admin/base.html" %}
+{% block admin %}
+<div class="two">
+  <form class="card" style="padding:18px" method="post" action="{{ url_for('admin.post_create') }}" enctype="multipart/form-data">
+    {{ csrf_input() }}
+    <h3 style="margin-bottom:10px">New post</h3>
+    <label class="l" for="pt" style="margin-top:0">Title</label>
+    <input class="field" style="width:100%" id="pt" name="title" maxlength="200" required>
+    <label class="l" for="pb">Text (Markdown)</label>
+    <textarea class="field" style="width:100%" id="pb" name="body" rows="8" required
+              hx-post="{{ url_for('admin.post_preview') }}" hx-trigger="input changed delay:250ms, load" hx-target="#prev" hx-swap="innerHTML"></textarea>
+    <label class="l" for="pi">Image (optional)</label>
+    <input class="field" style="width:100%" id="pi" type="file" name="image" accept="image/jpeg,image/png,image/webp">
+    <div class="row" style="margin-top:12px"><button class="btn" type="submit">Publish to front page</button><span style="color:var(--muted);font-size:13px">No drafts: it goes live now.</span></div>
+  </form>
+  <div>
+    <div class="eyebrow" style="margin-bottom:8px">Live preview</div>
+    <div class="card prose" id="prev" style="padding:18px;font-size:14px;min-height:120px"></div>
+  </div>
+</div>
+
+<h2 style="font-size:20px;margin:28px 0 12px">Published</h2>
+{% for p in items %}
+<div class="card row" style="padding:12px 18px;justify-content:space-between;margin-bottom:8px">
+  <div><a href="{{ url_for('main.post', post_id=p.id) }}" style="text-decoration:none"><b>{{ p.title }}</b></a><div style="color:var(--muted);font-size:12px">{{ p.created_at.strftime('%d %b %Y %H:%M') }}</div></div>
+  <form method="post" action="{{ url_for('admin.post_delete', post_id=p.id) }}" onsubmit="return confirm('Delete this post?')">{{ csrf_input() }}<button class="btn sm ghost">Delete</button></form>
+</div>
+{% else %}<p style="color:var(--muted)">Nothing published yet.</p>{% endfor %}
+{% endblock %}

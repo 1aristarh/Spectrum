@@ -1,0 +1,11 @@
+{% extends "admin/base.html" %}
+{% block admin %}
+<div class="card" style="padding:6px 18px">
+  {% for e in entries %}
+  <div style="padding:10px 0;{{ 'border-top:1px solid var(--line);' if not loop.first }}font-size:14px">
+    <b>{{ e.action }}</b> <span style="color:var(--muted)">{{ e.detail }}</span>
+    <div style="color:var(--muted);font-size:12px">{{ e.created_at.strftime('%d %b %Y %H:%M') }} · {{ 'system' if not e.admin_id else 'admin' }}</div>
+  </div>
+  {% else %}<p style="color:var(--muted)">Nothing yet. Every admin action is recorded here.</p>{% endfor %}
+</div>
+{% endblock %}

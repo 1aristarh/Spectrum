@@ -101,6 +101,14 @@ def phone(slug):
     return render_template("phone.html", **phone_context(p, tab if tab in ("specs", "reviews", "sources") else "specs"))
 
 
+@bp.get("/posts/<int:post_id>")
+def post(post_id):
+    p = db.session.get(Post, post_id)
+    if p is None:
+        abort(404)
+    return render_template("post.html", post=p)
+
+
 @bp.get("/compare")
 def compare():
     slugs = [s for s in request.args.get("ids", "").split(",") if s][:3]
@@ -127,6 +135,11 @@ def compare():
 @bp.get("/sources")
 def sources():
     return render_template("sources.html")
+
+
+@bp.get("/privacy")
+def privacy():
+    return render_template("privacy.html")
 
 
 @bp.get("/donate")

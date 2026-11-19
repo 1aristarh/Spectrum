@@ -1,0 +1,52 @@
+{% extends "admin/base.html" %}
+{% block admin %}
+<form method="get" style="margin-bottom:12px">
+  <input class="field" style="width:100%" type="search" name="q" value="{{ q }}" placeholder="Find any user by name…" autocomplete="off" aria-label="Find any user by name">
+  <input type="hidden" name="f" value="{{ kind }}">
+</form>
+<div class="chips">
+  {% for k, label in filters %}<a class="chip {{ 'on' if kind == k and not q }}" href="{{ url_for('admin.users', f=k) }}" style="text-decoration:none">{{ label }} ({{ counts[k] }})</a>{% endfor %}
+</div>
+
+<div class="card tblwrap">
+  <table class="tbl">
+    <thead><tr><th>User</th><th>Why they are here</th><th title="swearing / links / reports">Strikes</th><th>Actions</th></tr></thead>
+    <tbody>
+    {% for u in rows %}
+    <tr>
+      <td><b>{{ u.username }}</b><div style="color:var(--muted);font-size:12px">{{ u.email }}</div></td>
+      <td>
+        <div class="row" style="gap:6px">
+          {% if u.is_banned %}<span class="st bn">Banned</span>{% endif %}
+          {% if u.flagged and not u.is_banned %}<span class="st fl">Flagged</span>{% endif %}
+          {% if u.report_count %}<span class="st fl">Reported ×{{ u.report_count }}</span>{% endif %}
+          {% if u.warnings %}<span class="st" style="background:var(--chip)">Warned ×{{ u.warnings|length }}</span>{% endif %}
+          {% if not (u.is_banned or u.flagged or u.report_count or u.warnings) %}<span class="st ok">Clean</span>{% endif %}
+        </div>
+        {% if breakdown[u.id] %}<div style="color:var(--muted);font-size:12px;margin-top:4px">reports: {% for reason, n in breakdown[u.id].items() %}{{ reason }} {{ n }}{{ ' · ' if not loop.last }}{% endfor %}</div>{% endif %}
+        {% if u.flag_note %}<div style="color:var(--muted);font-size:12px;margin-top:2px">note: {{ u.flag_note }}</div>{% endif %}
+      </td>
+      <td title="swearing / links / reports">{{ u.swear_count }} / {{ u.link_count }} / {{ u.report_count }}</td>
+      <td>
+        <div class="row" style="gap:6px">
+        {% if u.is_banned %}
+          <form method="post" action="{{ url_for('admin.unban', user_id=u.id) }}">{{ csrf_input() }}<button class="btn sm ghost">Unban</button></form>
+        {% elif not u.is_admin %}
+          <details><summary class="btn sm ghost" style="list-style:none;display:inline-block">Warn</summary>
+            <form method="post" action="{{ url_for('admin.warn', user_id=u.id) }}" class="row" style="margin-top:6px">{{ csrf_input() }}
+              <input class="field" name="message" maxlength="500" placeholder="Shown to the user" required aria-label="Warning text"><button class="btn sm">Send</button></form></details>
+          <form method="post" action="{{ url_for('admin.flag', user_id=u.id) }}">{{ csrf_input() }}<input type="hidden" name="on" value="{{ 0 if u.flagged else 1 }}"><button class="btn sm ghost">{{ 'Unflag' if u.flagged else 'Flag' }}</button></form>
+          {% if u.report_count %}<form method="post" action="{{ url_for('admin.dismiss', user_id=u.id) }}">{{ csrf_input() }}<button class="btn sm ghost">Dismiss reports</button></form>{% endif %}
+          <form method="post" action="{{ url_for('admin.ban', user_id=u.id) }}" onsubmit="return confirm('Ban {{ u.username }}? This is permanent.')">{{ csrf_input() }}<button class="btn sm danger">Ban</button></form>
+        {% endif %}
+        </div>
+      </td>
+    </tr>
+    {% else %}
+    <tr><td colspan="4" style="color:var(--muted);padding:22px">{{ 'No user with that name.' if q else 'Nobody here. Nice and quiet.' }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+<p style="color:var(--muted);font-size:13px;margin-top:10px">Only people who are flagged, reported or warned are listed; search finds anyone. You never see review text here. Flags happen automatically at 3 swearing attempts, 2 link attempts or 3 reports and never ban by themselves. Bans are permanent; IPs are kept only as a salted hash. Warnings are shown to the user.</p>
+{% endblock %}

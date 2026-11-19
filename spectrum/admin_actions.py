@@ -87,3 +87,20 @@ def dismiss_reports(admin, user):
     user.report_count = 0
     _log(admin, "dismiss_reports", f"user {user.id}")
     db.session.commit()
+
+
+def find_any_user(query, limit=20):
+    """Admin search: finds anyone (also banned and clean users) by name prefix, 2+ characters."""
+    q = (query or "").strip().lstrip("@")
+    if len(q) < 2:
+        return []
+    return list(db.session.scalars(
+        db.select(User).where(User.username.ilike(f"{q}%")).order_by(User.username).limit(limit)))
+
+
+def report_breakdown(user):
+    """{reason: count} of open reports against this user's reviews. The admin never sees review text."""
+    rows = db.session.execute(
+        db.select(Report.reason, db.func.count(Report.id)).join(Review, Report.review_id == Review.id)
+        .where(Review.user_id == user.id, Report.resolved.is_(False)).group_by(Report.reason)).all()
+    return {reason: n for reason, n in rows}

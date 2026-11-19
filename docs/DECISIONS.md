@@ -92,8 +92,8 @@ page, data updates itself daily.
 - [x] Backend rules with tests: IP-hash bans, text/image moderation, review rules, admin actions (ban/warn/flag/log)
 - [x] GSMArena importer (listings -> phone pages), NudeNet image checker on Python 3.14
 - [x] Frontend mockup (clickable HTML) **approved by the author**; real UI is ported from it (same CSS tokens/layout)
-- [ ] Auth, profiles, favorites
-- [ ] Reviews, images, NSFW check
-- [ ] Admin panel
-- [ ] Compare page, sources page, donations page, bg/en
+- [x] Auth (email code, reset, Google when keys are set), profiles, favorites, CSRF, rate limits
+- [x] Reviews with photos, likes, replies, reports; NSFW check on upload
+- [x] Admin panel (users needing attention, front-page posts, log); first admin via `flask create-admin`
+- [x] Compare, sources, donations, privacy page; EN/BG for the main UI (auth/review/admin text is English only so far)
 - [ ] Protocol document, optional deploy

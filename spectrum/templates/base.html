@@ -49,7 +49,7 @@
     {% endif %}
     {% block content %}{% endblock %}
   </main>
-  <footer class="wrap" style="border-top:1px solid var(--line);padding-block:26px 90px;color:var(--muted);font-size:13px">{{ t('footer') }}</footer>
+  <footer class="wrap" style="border-top:1px solid var(--line);padding-block:26px 90px;color:var(--muted);font-size:13px">{{ t('footer') }} · <a href="{{ url_for('main.privacy') }}" style="color:inherit">Privacy</a></footer>
 
   <nav class="mnav">
     <a href="{{ url_for('main.home') }}" class="{{ 'on' if ep == 'main.home' }}">{{ t('home') }}</a>
