@@ -101,7 +101,30 @@ GSMARENA_BATCH = 40  # phone pages read per run; the rest follow on the next day
 GSMARENA_RECHECK = timedelta(days=90)
 
 
-CHIP_VARIANT = re.compile(r"\s*\((?:[^)]*(?:exynos|snapdragon|mediatek|dimensity|qualcomm|global|china)[^)]*)\)", re.I)
+# bracket notes that only say which chip or battery a regional version has: the phone looks the same
+CHIP_VARIANT = re.compile(r"\s*\((?:[^)]*(?:exynos|snapdragon|mediatek|dimensity|qualcomm|global|china|mah)[^)]*)\)", re.I)
+
+
+def share_variant_photos():
+    """Chip/battery variants of one phone (Galaxy S22 Exynos / Snapdragon) use the same photo.
+
+    A variant without a photo copies it from a sibling that has one. No network needed.
+    """
+    groups = {}
+    for p in db.session.scalars(db.select(Phone)):
+        groups.setdefault((p.brand, gsmarena.norm(CHIP_VARIANT.sub("", p.name))), []).append(p)
+    shared = 0
+    for members in groups.values():
+        donor = next((p for p in members if p.image_file and p.image_url), None)
+        if donor is None:
+            continue
+        for p in members:
+            if not p.image_file:
+                p.image_url, p.image_file = donor.image_url, donor.image_file
+                p.gsmarena_url = p.gsmarena_url or donor.gsmarena_url
+                shared += 1
+    db.session.commit()
+    return shared
 
 
 def _loose(s):
@@ -277,11 +300,11 @@ def sync_gsmarena_photos(photo=gsmarena.fetch_photo, pause=3.0, now=None, batch=
 
 def run_update(sources=None):
     """Run every source; return a summary dict. `sources` lets tests inject fakes."""
-    src = {"dxomark": dxomark.fetch, "wikidata": wikidata.fetch, "gsmarena": sync_gsmarena, "gsm_photos": sync_gsmarena_photos, "images": sync_images,
+    src = {"dxomark": dxomark.fetch, "wikidata": wikidata.fetch, "gsmarena": sync_gsmarena, "gsm_photos": sync_gsmarena_photos, "images": sync_images, "share_photos": share_variant_photos,
            "ifixit": sync_ifixit,
            **(sources or {})}
     summary = {}
-    for name in ("dxomark", "wikidata", "gsmarena", "gsm_photos", "images", "ifixit"):
+    for name in ("dxomark", "wikidata", "gsmarena", "gsm_photos", "images", "share_photos", "ifixit"):
         try:
             if name == "dxomark":
                 summary[name] = sync_dxomark(src[name]())

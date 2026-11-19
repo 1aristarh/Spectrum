@@ -83,7 +83,7 @@ def test_run_update_isolates_failures(app):
     def broken():
         raise RuntimeError("down")
 
-    out = updater.run_update({"dxomark": lambda: [ROW], "wikidata": broken, "gsmarena": lambda: (0, 0), "gsm_photos": lambda: (0, 0), "images": lambda: (0, 0, 0), "ifixit": lambda: (0, 0)})
+    out = updater.run_update({"dxomark": lambda: [ROW], "wikidata": broken, "gsmarena": lambda: (0, 0), "gsm_photos": lambda: (0, 0), "images": lambda: (0, 0, 0), "share_photos": lambda: 0, "ifixit": lambda: (0, 0)})
     assert out["dxomark"] == (1, 0) and out["wikidata"].startswith("failed") and out["ifixit"] == (0, 0)
 
 
@@ -223,3 +223,19 @@ def test_loose_match_ignores_5g_but_never_guesses_between_two(app):
     from spectrum import updater as u
     p = db.session.scalar(db.select(Phone).where(Phone.name == "Galaxy S10 5G"))
     assert u._match_listing(p, both) is None  # two loose candidates: refuse to guess
+
+
+def test_chip_variants_share_one_photo_but_different_phones_do_not(app):
+    names = ["Galaxy S22 (Exynos)", "Galaxy S22 (Snapdragon)", "Galaxy S22 Ultra (Exynos)", "Galaxy S22 Ultra (Snapdragon)",
+             "Galaxy S22", "Galaxy A54 5G"]
+    updater.sync_dxomark([{**ROW, "brand": "Samsung", "model": n, "name": "Samsung " + n} for n in names])
+    by = {p.name: p for p in db.session.scalars(db.select(Phone))}
+    by["Galaxy S22 (Exynos)"].image_url, by["Galaxy S22 (Exynos)"].image_file = "http://g/s22.jpg", "s22.webp"
+    by["Galaxy S22 Ultra (Snapdragon)"].image_url, by["Galaxy S22 Ultra (Snapdragon)"].image_file = "http://g/u.jpg", "u.webp"
+    db.session.commit()
+    assert updater.share_variant_photos() == 3  # S22 Snapdragon, S22 plain, S22 Ultra Exynos
+    by = {p.name: p for p in db.session.scalars(db.select(Phone))}
+    assert by["Galaxy S22 (Snapdragon)"].image_file == "s22.webp" and by["Galaxy S22"].image_file == "s22.webp"
+    assert by["Galaxy S22 Ultra (Exynos)"].image_file == "u.webp"
+    assert by["Galaxy S22 Ultra (Exynos)"].image_file != by["Galaxy S22 (Exynos)"].image_file  # Ultra is another phone
+    assert by["Galaxy A54 5G"].image_file is None
