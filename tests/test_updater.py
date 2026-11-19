@@ -219,10 +219,10 @@ def test_loose_match_ignores_5g_but_never_guesses_between_two(app):
     got = {p.name: (p.gsmarena_url or "").rsplit("/", 1)[-1] for p in db.session.scalars(db.select(Phone))}
     assert got["Galaxy A54 5G"] == "a54-1.php" and got["Magic6 Lite (5300 mAh)"] == "m6l-9.php"
     assert got["Galaxy S10 5G"] == "s10-2.php"  # only one loose candidate ("S10"; "S10+" has a plus), so it is accepted
-    both = [("Galaxy S10", "s10-2.php"), ("Galaxy S10 LTE", "s10l-4.php")]
+    two_plain = [("Galaxy S10", "s10-2.php"), ("Galaxy S10 (Exynos)", "s10x-4.php")]
     from spectrum import updater as u
     p = db.session.scalar(db.select(Phone).where(Phone.name == "Galaxy S10 5G"))
-    assert u._match_listing(p, both) is None  # two loose candidates: refuse to guess
+    assert u._match_listing(p, two_plain) is None  # two equally good candidates and no label evidence: refuse to guess
 
 
 def test_chip_variants_share_one_photo_but_different_phones_do_not(app):
@@ -250,3 +250,21 @@ def test_phone_addresses_with_a_plus_sign_are_read():
     assert gsmarena.parse_listing(html) == [("Galaxy S23", "samsung_galaxy_s23-12083.php"),
                                            ("Galaxy S23+", "samsung_galaxy_s23+-12082.php")]
     assert gsmarena.pictures_path("samsung_galaxy_s23+-12082.php") == "samsung_galaxy_s23+-pictures-12082.php"
+
+
+def test_label_decides_between_the_5g_and_the_4g_entry(app):
+    from spectrum import updater as u
+
+    listing = [("Redmi Note 13", "n13-1.php"), ("Redmi Note 13 4G", "n13-4g-2.php"),
+               ("Galaxy A15", "a15-3.php"), ("Galaxy A15 5G", "a15-5g-4.php")]
+
+    def phone(brand, name):
+        return Phone(slug=name, brand=brand, name=name)
+
+    assert u._match_listing(phone("Xiaomi", "Redmi Note 13 5G"), listing[:2]) == "n13-1.php"  # 5G = the plain entry
+    assert u._match_listing(phone("Xiaomi", "Redmi Note 13 4G"), listing[:2]) == "n13-4g-2.php"  # exact entry wins
+    assert u._match_listing(phone("Samsung", "Galaxy A15 LTE"), listing[2:]) == "a15-3.php"  # LTE = the plain entry
+    assert u._match_listing(phone("Samsung", "Galaxy A15 5G"), listing[2:]) == "a15-5g-4.php"
+    # the label is only used as evidence when the other label exists as a sibling entry
+    assert u._match_listing(phone("Samsung", "Galaxy S10 5G"), [("Galaxy S10", "s10-1.php"), ("Galaxy S10 LTE", "s10l-2.php")]) == "s10-1.php"
+    assert u._match_listing(phone("Samsung", "Galaxy S10 5G"), [("Galaxy S10", "a.php"), ("Galaxy S10 (Exynos)", "b.php")]) is None

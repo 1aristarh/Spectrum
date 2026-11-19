@@ -148,8 +148,21 @@ def _match_listing(p, listing):
         if n in wanted or gsmarena.norm(p.brand) + n in wanted:
             return href
     loose_wanted = {_loose(p.name), _loose(p.full_name)}
-    hits = {href for name, href in listing if _loose(name) in loose_wanted or _loose(_full(p.brand, name)) in loose_wanted}
-    return hits.pop() if len(hits) == 1 else None
+    hits = [(name, href) for name, href in listing
+            if _loose(name) in loose_wanted or _loose(_full(p.brand, name)) in loose_wanted]
+    if len(hits) > 1:
+        # GSMArena names the 5G model plainly and tags the other ("Redmi Note 13" vs "Redmi Note 13 4G"; "Galaxy A15"
+        # vs "Galaxy A15 5G"). Our label says which one we mean, so drop the entries that carry the other label.
+        ours = p.name.lower()
+        other = []
+        if re.search(r"\b5g\b", ours):
+            other = [r"\b4g\b", r"\blte\b"]
+        elif re.search(r"\b(?:4g|lte)\b", ours):
+            other = [r"\b5g\b"]
+        tagged = [(n, h) for n, h in hits if any(re.search(pat, n.lower()) for pat in other)]
+        if other and tagged:  # only when the other label really exists as a sibling entry: that is the evidence
+            hits = [(n, h) for n, h in hits if (n, h) not in tagged]
+    return hits[0][1] if len(hits) == 1 else None
 
 
 def cached_listing(slug, brand_id, max_age=timedelta(days=3)):
