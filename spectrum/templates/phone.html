@@ -22,7 +22,7 @@
 
       {# a score is shown only when we have it: no placeholder tiles #}
       {% set repair = (p.ifixit_score|int ~ '/10') if p.ifixit_score is not none else none %}
-      {% set tiles = [(t('repair'), repair), (t('camera'), p.dxo_camera), (t('display'), p.dxo_display), (t('selfie'), p.dxo_selfie), (t('our_score'), p.admin_score)] | selectattr(1, 'ne', none) | list %}
+      {% set tiles = [(t('repair'), repair), (t('camera') ~ ' (DXOMARK)', p.dxo_camera), (t('display') ~ ' (DXOMARK)', p.dxo_display), (t('selfie') ~ ' (DXOMARK)', p.dxo_selfie), (t('our_score'), p.admin_score)] | selectattr(1, 'ne', none) | list %}
       {% if tiles %}
       <div class="tiles">
         {% for label, val in tiles %}<div class="card tile"><div class="k">{{ label }}</div><div class="v">{{ val }}</div></div>{% endfor %}
@@ -40,7 +40,7 @@
         {% for group, fields in (p.specs or {}).items() if fields %}
         <dl class="card spec">
           <h3>{{ group }}</h3>
-          {% for k, v in fields.items() %}<div><dt>{{ k }}</dt><dd>{{ v }}</dd></div>{% endfor %}
+          {% for k, v in fields.items() %}<div><dt>{{ k }}</dt><dd>{{ v | tidy if group == 'Battery' else v }}</dd></div>{% endfor %}
         </dl>
         {% else %}<p style="color:var(--muted)">No specifications yet.</p>{% endfor %}
       {% elif tab == 'reviews' %}

@@ -60,6 +60,7 @@ def create_app(test_config=None):
     from . import posts as post_svc
     import re as _re
 
+    app.jinja_env.filters["tidy"] = __import__("spectrum.specfmt", fromlist=["tidy"]).tidy
     app.jinja_env.filters["md"] = lambda s: __import__("markupsafe").Markup(post_svc.render_md(s))
     app.jinja_env.filters["md_plain"] = lambda s: _re.sub(r"\s+", " ", _re.sub(r"<[^>]+>", " ", post_svc.render_md(s))).strip()
 

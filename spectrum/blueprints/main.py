@@ -10,6 +10,7 @@ from .. import strikes
 from ..extensions import db
 from ..i18n import LANGS, t
 from ..models import Favorite, Phone, Post, Review, ReviewLike
+from ..specfmt import tidy
 
 bp = Blueprint("main", __name__)
 
@@ -122,11 +123,12 @@ def compare():
         ("Released", [p.release_year for p in ps]),
         ("Chipset", [spec(p, "Platform", "Chipset") for p in ps]),
         ("Display", [spec(p, "Display", "Type", "Size") for p in ps]),
-        ("Battery", [spec(p, "Battery", "Type", "Capacity") for p in ps]),
+        ("Battery", [tidy(spec(p, "Battery", "Type", "Capacity")) for p in ps]),
+        ("Charging", [tidy(spec(p, "Battery", "Charging")) for p in ps]),
         ("Weight", [spec(p, "Body", "Weight") for p in ps]),
         (t("repair"), [f"{int(p.ifixit_score)}/10" if p.ifixit_score is not None else None for p in ps]),
-        (t("camera"), [p.dxo_camera for p in ps]),
-        (t("display") + " score", [p.dxo_display for p in ps]),
+        (t("camera") + " score (DXOMARK)", [p.dxo_camera for p in ps]),
+        (t("display") + " score (DXOMARK)", [p.dxo_display for p in ps]),
     ]
     rows = [(label, vals) for label, vals in rows if any(v is not None for v in vals)]  # skip rows nobody has
     return render_template("compare.html", ps=ps, rows=rows)
