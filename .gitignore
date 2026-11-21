@@ -10,3 +10,4 @@ spike/admin-password.txt
 spike/*.log
 spike/*.json
 spike/mock.js
+.playwright-mcp/
