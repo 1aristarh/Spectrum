@@ -18,6 +18,20 @@ set FLASK_APP=spectrum
 Open http://127.0.0.1:5000. The admin panel is at `/admin/` (change the address with `ADMIN_PATH` in `.env`).
 Set `SCHEDULER=1` to refresh the data automatically every day at 03:00.
 
+## Public for a day (demo or defense)
+One click: double-click `start.bat` (needs the setup below done once). Closing its window switches the site off.
+
+```
+winget install Cloudflare.cloudflared      # once, free, no account; open a new terminal afterwards
+set FLASK_APP=spectrum
+.venv\Scripts\flask share                  # ON: prints a https://....trycloudflare.com address
+```
+The site keeps running on your PC and the address is a temporary tunnel to it. **OFF:** press Ctrl+C, or do nothing: it
+switches itself off at the end of today (`--hours 3` for a shorter window). A new run gives a new address.
+Needs real `SECRET_KEY` and `IP_HASH_SALT` in `.env` (it refuses to start otherwise). Visitor IPs for bans and rate limits
+come from Cloudflare's `CF-Connecting-IP` header. Your PC must stay on and awake while it is public. Consider changing
+`ADMIN_PATH` first, since the admin login is then reachable from the internet.
+
 ## Optional services (all free; the site works without them)
 | Setting in `.env` | What it enables |
 |---|---|

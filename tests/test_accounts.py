@@ -231,3 +231,16 @@ def test_login_required_pages_redirect(app):
     c = app.test_client()
     assert c.get("/me").status_code == 302 and "/signin" in c.get("/me").headers["Location"]
     assert c.post("/phones/acme-one/reviews", data={"body": "x" * 20}).status_code == 302
+
+
+def test_cancelled_google_sign_in_returns_to_sign_in_page():
+    from spectrum import create_app
+
+    app = create_app({"TESTING": True, "SQLALCHEMY_DATABASE_URI": "sqlite://", "GOOGLE_CLIENT_ID": "x", "GOOGLE_CLIENT_SECRET": "y"})
+    with app.app_context():
+        from spectrum.extensions import db
+
+        db.create_all()
+        response = app.test_client().get("/auth/google/callback?error=access_denied&state=z")
+    assert response.status_code == 302
+    assert response.headers["Location"].endswith("/signin")

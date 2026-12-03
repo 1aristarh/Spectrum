@@ -68,6 +68,10 @@ def create_app(test_config=None):
 
     security.init_app(app)
 
+    from . import share
+
+    share.register(app)
+
     @app.cli.command("update-data")
     def update_data():
         """Run the data update now (DXOMARK, Wikidata, iFixit)."""

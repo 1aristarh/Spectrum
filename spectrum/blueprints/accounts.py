@@ -200,7 +200,13 @@ def google_start():
 def google_callback():
     if not current_app.config.get("GOOGLE_CLIENT_ID"):
         abort(404)
-    info = _google().authorize_access_token().get("userinfo") or {}
+    from authlib.common.errors import AuthlibBaseError
+
+    try:
+        info = _google().authorize_access_token().get("userinfo") or {}
+    except AuthlibBaseError:
+        flash("Google sign-in was cancelled or failed. Please try again.", "err")
+        return redirect(url_for("accounts.signin"))
     email, sub = (info.get("email") or "").lower(), info.get("sub")
     if not email or not sub or not info.get("email_verified"):
         flash("Google did not confirm your email.", "err")

@@ -1,5 +1,4 @@
-/* Spectrum design: ported from the approved mockup (docs/mockups). Tokens first, light and dark. */
-/* Layout: sticky glass top bar, one centered 1120px column, soft cards, one blue accent. Apple-clean, no ornament. */
+
 :root{
   --bg:#f5f6f8; --surface:#ffffff; --fg:#0e1320; --muted:#5b6475; --line:#e2e5eb; --chip:#eceef3;
   --accent:#2556ff; --accent-fg:#ffffff; --accent-soft:#e8edff;
